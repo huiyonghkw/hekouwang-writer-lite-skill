@@ -15,6 +15,10 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 INDEX = DOCS / "index.html"
+PAID_SCRIPTS = (
+    "check_fidelity", "change_list", "provenance_card", "number_ledger",
+    "deep_check", "scope_lint", "glossary_builder",
+)
 
 
 class PageParser(HTMLParser):
@@ -252,6 +256,18 @@ def check_example_fidelity(pages):
     return problems
 
 
+def check_capability_labels(pages):
+    """官网出现付费脚本名时，页面必须有专业版或付费版标注。"""
+    problems = []
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        hits = [name for name in PAID_SCRIPTS if name in text]
+        if hits and "专业版" not in text and "付费版" not in text:
+            problems.append(
+                f"{path.relative_to(DOCS)} 含付费脚本 {', '.join(hits)}，但无专业版/付费版标注")
+    return problems
+
+
 def main():
     pages = {path: parse_page(path) for path in sorted(DOCS.rglob("*.html"))}
     html = INDEX.read_text(encoding="utf-8")
@@ -263,6 +279,7 @@ def main():
         ("全部页面 JavaScript 语法", check_javascript(pages)),
         ("公开案例隐私", check_privacy(pages)),
         ("示例事实边界", check_example_fidelity(pages)),
+        ("能力边界标注", check_capability_labels(pages)),
         ("真实脚本实证", check_demo_evidence()),
     )
     failed = 0

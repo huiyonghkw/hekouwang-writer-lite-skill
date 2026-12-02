@@ -81,7 +81,7 @@ python3 -m http.server 8788 --directory docs
 - 公开仓 `.github/workflows/lite.yml` 运行 `release_check.py --lite`，不假设 `edition/` 存在。
 - 按次服务私有仓 `.github/workflows/service.yml` 安装锁定依赖，运行服务端与客户端测试，再构建镜像并做 smoke test。
 - 完整开发仓或私有 runner 运行 `bash tools/ci_all.sh`，其中全量产物检查使用 `--skip-channel`，干净 CI 不依赖本地 `dist/`。
-- `evals/agent-behavior.json` 是 12 个真实宿主行为用例；`agent_behavior_check.py --selftest` 只验证用例与机械约束。实际发版还需按 `evals/README.md` 在目标宿主运行 prompt，并完成人工语义复核。
+- `evals/agent-behavior.json` 是 13 个真实宿主行为用例；`agent_behavior_check.py --selftest` 只验证用例与机械约束。实际发版还需按 `evals/README.md` 在目标宿主运行 prompt，并完成人工语义复核。
 - `docs/compatibility.html` 只能根据真实宿主验收结果更新；本地脚本通过不等于宿主完整兼容，未完成项保留「待验收」。
 - 官网交互只派发 `hkw:metric` 自定义事件，事件名来自 `data-metric` 或复制目标 id，不携带正文、不联网、不写本地统计。需要分析时由站点所有者另行接入隐私友好的监听端，不在页面里直接加第三方追踪。
 - 官网无 JS 采用默认可见、`.js` 才启用动画的渐进增强；`docs_check.py` 负责链接、复制目标、对比度、JSON-LD、脚本语法、分享图和真实实证验收。

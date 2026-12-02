@@ -91,7 +91,7 @@ def _insert_changelog_stub(path, version):
 
 
 def check(verbose=True):
-    """返回问题列表；空表示 6 个版本点一致。"""
+    """返回问题列表；空表示版本点一致（标准 4 个，遗留 public 最多 6 个）。"""
     problems = []
     try:
         version = read_version()
@@ -149,7 +149,7 @@ def bump(version, changelog=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="更新写作技能版本点")
     ap.add_argument("version", nargs="?", help="新版本号，如 2.0.7")
-    ap.add_argument("--check", action="store_true", help="只检查 6 个版本点是否一致")
+    ap.add_argument("--check", action="store_true", help="只检查版本点是否一致（标准 4 个）")
     ap.add_argument("--changelog", action="store_true", help="在 CHANGELOG.md 插入空条目")
     ap.add_argument("--selftest", action="store_true", help="检查当前版本点是否一致")
     args = ap.parse_args(argv)

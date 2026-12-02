@@ -83,6 +83,10 @@ def verify_zip(path):
         if zf.testzip() is not None:
             raise ValueError("zip CRC 校验失败")
         meta = json.loads(zf.read(f"{ARC_ROOT}/_meta.json").decode("utf-8"))
+        expected_version = current_version()
+        if str(meta.get("version")) != expected_version:
+            raise ValueError(
+                f"包内版本 {meta.get('version')} 与版本真源 {expected_version} 不一致")
         for key in ("scripts", "references"):
             for rel in meta.get(key, []):
                 if f"{ARC_ROOT}/{rel}" not in actual:
@@ -104,12 +108,27 @@ def selftest():
             assert len([rel for rel in files if rel.startswith("references/")]) == 8
             assert f"{ARC_ROOT}/scripts/build_lite_package.py" not in zf.namelist()
             assert f"{ARC_ROOT}/scripts/build_paid_package.py" not in zf.namelist()
+        bad_version = Path(tmp) / "bad-version.zip"
+        with zipfile.ZipFile(out) as src, zipfile.ZipFile(bad_version, "w", zipfile.ZIP_DEFLATED) as dst:
+            for info in src.infolist():
+                data = src.read(info)
+                if info.filename == f"{ARC_ROOT}/_meta.json":
+                    meta = json.loads(data.decode("utf-8"))
+                    meta["version"] = "0.0.0"
+                    data = json.dumps(meta, ensure_ascii=False).encode("utf-8")
+                dst.writestr(info, data)
+        try:
+            verify_zip(bad_version)
+            version_ok = False
+        except ValueError as exc:
+            version_ok = "版本" in str(exc)
+        assert version_ok
         race = Path(tmp) / "race.zip"
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             list(pool.map(lambda _: build_zip(race), range(2)))
         verify_zip(race)
         assert not list(Path(tmp).glob("*.tmp"))
-    print("selftest: 全部通过（白名单、4 脚本、8 参考、用户 README、无作者工具、并发构建隔离）")
+    print("selftest: 全部通过（白名单、版本一致、4 脚本、8 参考、用户 README、无作者工具、并发构建隔离）")
     return 0
 
 

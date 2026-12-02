@@ -65,7 +65,7 @@ python3 -m http.server 8788 --directory docs
 1. 改 `scripts/*.py` 后必须跑上面「常用命令」一节的全套自检（根目录 8 个 + `edition/` 7 个全过），再跑 `tools/release_check.py --check` 验收最终包；定位单个检查器时用单脚本自检。
 2. 版本号分两条线，渠道不要混：
    - **两个写作技能产物同号**：以 `edition/VERSION` 为准。升级跑 `python3 scripts/bump_version.py <version>`，再跑 `--check`；Lite 跑 `build_lite_package.py`，OpenCoder 净化 Lite 跑 `build_opencoder_package.py`，Pro 跑 `build_paid_package.py`。不要手改 `SKILL.md`、`_meta.json`、`edition/meta.paid.json` 的版本号。
-   - **按次体检客户端独立版本线**：`services/skillhub-402/client/SKILL.md` 沿 2.0.1 → 2.1.0 → 2.1.1 → 2.2.0 独立递进；2.2.0 是本地新包，2.1.1 已提交审核，线上版本须后台回读。不要把按次版本跟随写作技能，也不要把专业版 11 个脚本塞进客户端。
+   - **按次体检客户端独立版本线**：`services/skillhub-402/client/SKILL.md` 沿 2.0.1 → 2.1.0 → 2.1.1 → 2.2.0 → 2.2.2 独立递进；2.2.2 是本地候选包，2.1.1 已提交审核，线上版本须后台回读。不要把按次版本跟随写作技能，也不要把专业版 11 个脚本塞进客户端。
    - 渠道与版本矩阵见 [`RELEASE.md`](RELEASE.md)；发版前先看，别把四个渠道混成一条线。
    产品页不展示版本号，别在 HTML 里加回去。
    发版前还要比对仓库根目录的 `listing-skillpay.md`：包内能力有变化，先改那份文案，再把成稿逐字嵌入 `dist/skillpay/skillpay.md` 的「商品描述（上传 ZIP 后重贴）」区，最后改平台商品描述；顺序反了就是拿旧描述送审，SkillPay 会以「描述与上传文件能力说明不一致」驳回。上传 ZIP 会重置描述，必须从当版 `skillpay.md` 重贴，不能只留 listing 指针。

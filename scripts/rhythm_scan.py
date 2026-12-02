@@ -66,6 +66,24 @@ def strip_frontmatter(lines):
     return list(enumerate(lines, 1))
 
 
+def strip_fences(text):
+    """把代码围栏内容替换为空行，保留原始行号。"""
+    out = []
+    fence_char, fence_len = None, 0
+    for line in text.splitlines():
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker:
+            token = marker.group(1)
+            if fence_char is None:
+                fence_char, fence_len = token[0], len(token)
+            elif token[0] == fence_char and len(token) >= fence_len:
+                fence_char, fence_len = None, 0
+            out.append("")
+            continue
+        out.append("" if fence_char else line)
+    return "\n".join(out)
+
+
 def paragraphs(text):
     """返回 [(起始行号, 段落文本, 是否列表项)]；跳过标题、表格、代码、插图占位。"""
     out, buf, start = [], [], 0
@@ -127,7 +145,7 @@ def body_only(text):
 
 def find_hedges(text):
     hits = []
-    for ln, line in enumerate(body_only(text).splitlines(), 1):
+    for ln, line in enumerate(body_only(strip_fences(text)).splitlines(), 1):
         for family, rx in HEDGE_FAMILIES:
             for m in rx.finditer(line):
                 hits.append({"line": ln, "family": family, "text": m.group(0)})
@@ -258,6 +276,8 @@ def selftest():
          lambda r: not r["hedge_repeat"] and len(r["hedges"]) == 2),
         ("来源节之后不计", "正文以窗口为准。\n\n## 来源与口径\n\n以A为准。以B为准。以C为准。",
          lambda r: len(r["hedges"]) == 1 and not r["hedge_repeat"]),
+        ("围栏内限定不查", "```\n以A为准。以B为准。以C为准。\n```",
+         lambda r: not r["hedges"] and not r["hedge_repeat"]),
         ("列表与插图不计句长", "- 第一项内容\n- 第二项内容\n\n【插图 1 · 01.png】", lambda r: r["sentences"] == 0),
     ]
     ok = True

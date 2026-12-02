@@ -130,8 +130,12 @@ def check_tables(lines):
             ncol = len(split_row(header))
             for ln, raw in block[1:]:
                 cells = split_row(raw)
-                # 分隔行允许空（渲染差异），只比非空单元格数
+                # 分隔行允许空单元格（渲染差异），但列数必须与表头一致
                 if is_separator(raw):
+                    if len(cells) != ncol:
+                        errors.append(
+                            f"L{ln} 表格分隔行列数不一致：表头 {ncol} 列，本行 {len(cells)} 列"
+                            f"（表头起于 L{header_ln}）")
                     continue
                 if len(cells) != ncol:
                     errors.append(
@@ -229,6 +233,7 @@ def selftest():
     cases = [
         ("表格错列", "| 甲 | 乙 |\n|---|---|\n| 1 | 2 |\n| 3 |\n", True),
         ("表格对齐", "| 甲 | 乙 |\n|---|---|\n| 1 | 2 |\n", False),
+        ("分隔行列数不一致", "| 甲 | 乙 |\n|---|\n| 1 | 2 |\n", True),
         ("标题跳级", "# 一级\n\n### 三级\n", True),
         ("标题递进", "# 一级\n\n## 二级\n", False),
         ("围栏不查", "```\n| 甲 | 乙 |\n| 1 |\n```\n", False),
