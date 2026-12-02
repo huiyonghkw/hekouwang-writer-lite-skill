@@ -20,7 +20,7 @@
 
 | 产物 | 本地源码 | 本地新包 | 审核 / 线上状态 |
 |---|---|---|---|
-| 写作技能 Lite | 2.2.5 | 2.2.5 发布包，已通过本地最终验收 | ClawHub latest **2.2.4**，moderation **clean**，28 个文件；categories Creative + Productivity，topics 4 个已回读；SkillSpector partial（4 条同一引用不完整），ClawScan verdict benign（medium confidence）；**2.2.5 待发布** |
+| 写作技能 Lite | 2.2.5 | 2.2.5 发布包，已通过本地最终验收 | ClawHub latest **2.2.5**，moderation **clean**，28 个文件；categories creative + productivity，topics 4 个；SkillSpector partial（同 pattern×4），ClawScan verdict benign（medium confidence）；fingerprint `ac4dd2c0…8fb7ab` |
 | 写作技能 Pro | 2.2.5 | 2.2.5 发布包，已通过本地最终验收 | **SkillPay v19 当前版本仍为 2.2.4**；后台版本历史显示 v2.2.4 为当前版本，售价 ¥9.9/月；**2.2.5 待上传** |
 | OpenCoder Lite（渠道变体） | 2.2.5 | 2.2.5 净化包已本地验收 | 2.2.3 净化版已提交审核，结果待回读；**2.2.5 待提交**（跳过未提交的 2.2.4 候选） |
 | 按次客户端 | 2.2.3 | 2.2.3 候选包，32 个 Node + 55 个 Python + 跨语言 E2E 通过；适配 alipay-bot 0.4.9 查询单号（含生产 `8283`）；未提审 | 2.1.1 已于 2026-11-27 提交审核；线上版本待后台核实，本地历史记录为 2.1.0 |
@@ -33,9 +33,9 @@
 | 渠道 | 上架产品 | 发布来源 | 价格 | 当前动作 |
 |---|---|---|---|---|
 | 支付宝 SkillPay | 专业版 | `dist/skillpay/hekouwang-writer-skill-2.2.5-paid.zip` | ¥9.9 / 30 天，0 试用，不自动续费 | **线上仍为 2.2.4 / v19**；本地 2.2.5 待上传 |
-| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | **线上 latest 2.2.4**；本地 2.2.5 待发布 |
+| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | **线上 latest 2.2.5 已发布**（clean / ClawScan benign） |
 | OpenCoder | 免费版（净化渠道变体） | `dist/opencoder/hekouwang-writer-lite-skill-2.2.5-opencoder.zip` 与 `dist/opencoder/opencoder.md` | 免费，MIT-0 | 2.2.3 已提交审核，结果待回读；**2.2.5 候选包待提交** |
-| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.3/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 服务 0.2.3 已部署；真实付款与同单重跑恢复已验收；客户端 2.2.3 可提审；旧单退款待到账确认 |
+| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.3/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 服务 0.2.3 已部署；真实付款与同单重跑恢复已验收；客户端 2.2.3 **可提审**；旧单退款另案 |
 | GitHub / GitHub Pages | 免费版与产品页 | 主仓 `main`，Pages 源 = `docs/` | 免费 | 对外推送后回读；按次新能力文案须在服务部署后公开 |
 
 专业版不在 ClawHub。免费版不在支付宝。SkillHub 上的按次客户端不是专业版 11 脚本包。
