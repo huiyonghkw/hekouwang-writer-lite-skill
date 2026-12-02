@@ -67,7 +67,7 @@ Lite 2.2.3 已发布 ClawHub，Pro 2.2.3 已发布 SkillPay v18；OpenCoder 净�
 
 ## 六、当前工作区备注
 
-- `dist/<channel>/` 是当前发布视图；`dist/<version>/` 仅临时构建留档，不是发布真源。
+- `dist/<channel>/` 是当前发布视图；每个「渠道 × 产品 × 版本线」只保留一个最新 ZIP 和当版文档，新包验收后删除旧 ZIP 与过期材料；`dist/<version>/` 仅为当次构建临时位置，验收后清理。
 - `dist/README.md` 是包索引，不另立线上状态；与本文件冲突时以平台回读和本文件为准。
 - 根 `README.md` 随 Lite 分发，`DEVELOPMENT.md` 只随仓库；两个写作包都由白名单构建并做确定性输出。
 - 按次服务包在 `services/skillhub-402/dist/<version>/`，不与写作技能版本混放。

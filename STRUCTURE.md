@@ -72,8 +72,8 @@ hekouwang-writer-skill/          # = 公开 Git 仓本体（Lite）
 
 ## `dist/`
 
-本仓按组织标准 8.2 采用默认**渠道轴**：产物写在根目录 `dist/<channel>/`（`skillpay/`、`clawhub/`、`skillhub/`、`opencoder/`），每渠道目录自带当前包、填写材料与 `README.md` 索引；版本真源仍是 `edition/VERSION`（双产物）与 `services/<name>/`（按次），不由目录名承载。OpenCoder 使用 `build_opencoder_package.py` 从同一 Lite 白名单生成净化包，删除站外分发、购买与升版引导，不改写主仓源码，也不形成第四个产品或独立版本线。历史版 `dist/2.0.7/` 仅作只读归档、非发布真源（见 `RELEASE.md`）。整个 `dist/` 不进 git、不放进 `edition/`。
-组织标准的例外（8.5 版本轴 `dist/<version>/`）只在单渠道或版本线同步时用；本仓写作技能与按次体检版本线不同步，不采用版本轴作为发布出口。`dist/<version>/` 仅作构建留档与历史只读归档，不承担发布真源，不与渠道轴并行混用。
+本仓按组织标准 8.2 采用默认**渠道轴**：产物写在根目录 `dist/<channel>/`（`skillpay/`、`clawhub/`、`skillhub/`、`opencoder/`），每渠道目录自带当前包、填写材料与 `README.md` 索引；版本真源仍是 `edition/VERSION`（双产物）与 `services/<name>/`（按次），不由目录名承载。OpenCoder 使用 `build_opencoder_package.py` 从同一 Lite 白名单生成净化包，删除站外分发、购买与升版引导，不改写主仓源码，也不形成第四个产品或独立版本线。每个「渠道 × 产品 × 版本线」只保留一个最新 ZIP 和当版文档，新包验收后删除旧 ZIP 与过期材料，不在 `archive/` 或版本目录规避清理。整个 `dist/` 不进 git、不放进 `edition/`。
+组织标准的例外（8.5 版本轴 `dist/<version>/`）只在单渠道或版本线同步时用；本仓写作技能与按次体检版本线不同步，不采用版本轴作为发布出口。`dist/<version>/` 仅作当次构建的临时位置，验收后清理，不承担发布真源或历史归档用途。
 
 ## 迁移说明（已完成）
 

@@ -26,7 +26,7 @@
 | `edition/` | 独立本地仓 | 专业版增量与构建材料，无公开远程 |
 | `roadmap/` | 独立本地仓 | 规划与验收结论，无公开远程 |
 | `services/skillhub-402/` | 独立私有仓 | 402 服务与 SkillHub 按次客户端 |
-| `dist/` | 不版控 | `dist/<channel>/` 发布视图；`dist/<version>/` 只作临时构建留档 |
+| `dist/` | 不版控 | `dist/<channel>/` 发布视图；每个产品版本线只留最新 ZIP 与当版文档，新包验收后清理旧包；`dist/<version>/` 只作临时构建位置 |
 
 组织标准见 `~/.user-agents/standards/huiyonghkw/skills/skill-structure.md`，本仓特例见 [`STRUCTURE.md`](STRUCTURE.md)。
 

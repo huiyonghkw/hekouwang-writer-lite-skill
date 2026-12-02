@@ -46,7 +46,7 @@ bash scripts/subset-fonts.sh
 python3 -m http.server 8788 --directory docs
 ```
 
-写作 Skill 无第三方依赖，测试就是脚本内置的 `--selftest`；按次服务另有 `unittest` 与 `node:test`。Lite 默认输出 `dist/clawhub/`；OpenCoder 净化 Lite 默认输出 `dist/opencoder/`；Pro 默认输出 `dist/<version>/` 仅为留档，发布时用 `--out` 指向 `dist/skillpay/`。发布出口按 STRUCTURE 渠道轴 `dist/<channel>/`，历史版只读归档、非发布真源。
+写作 Skill 无第三方依赖，测试就是脚本内置的 `--selftest`；按次服务另有 `unittest` 与 `node:test`。Lite 默认输出 `dist/clawhub/`；OpenCoder 净化 Lite 默认输出 `dist/opencoder/`；Pro 默认输出 `dist/<version>/` 仅为当次构建临时位置，发布时用 `--out` 指向 `dist/skillpay/`。发布出口按 STRUCTURE 渠道轴 `dist/<channel>/`，每个渠道与产品版本线只留最新 ZIP 和当版文档，新包验收后删除旧 ZIP 与过期材料。
 
 ## 架构：一份源码，三个产物
 
