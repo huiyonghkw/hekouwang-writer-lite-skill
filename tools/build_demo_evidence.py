@@ -27,8 +27,9 @@ def main():
             print(f"{name} 执行失败：{result.stderr}", file=sys.stderr)
             return 1
         outputs[name] = json.loads(result.stdout)
-    if not outputs["check_fidelity"]["errors"]:
-        raise ValueError("示例未检出数字错误")
+    errors = outputs["check_fidelity"]["errors"]
+    if len(errors) != 1 or "3866.67×12 = 46400.04" not in errors[0] or "乘法不符：67×12" in errors[0]:
+        raise ValueError("数字实证必须检出完整小数乘法，且不得截成 67×12")
     if not (outputs["sentence_load"]["over"] or outputs["sentence_load"]["warn_items"]):
         raise ValueError("示例未检出长句")
     if not outputs["sawdust_scan"]["over"]:

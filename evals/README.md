@@ -1,6 +1,6 @@
 # Agent 行为验收
 
-`agent-behavior.json` 固定 12 个最小行为用例，覆盖只检查不改写、模态保留、不编经历、免费版升版、数字对账、场景路由、修订对账、诊断落盘和偏好确认。
+`agent-behavior.json` 固定 13 个最小行为用例，覆盖只检查不改写、模态保留、不编经历、免费版升版、数字对账、场景路由、修订对账、诊断落盘和偏好确认。
 
 ## 两层判定
 
@@ -26,7 +26,9 @@ python3 tools/agent_behavior_check.py --selftest --lite
   "case_id": "lite-check-only",
   "output": "位置：第 1 行\n原句：……\n问题：……\n建议：……",
   "route": "体检",
-  "scripts_run": [],
+  "scripts_run": [
+    {"path": "scripts/doc_lint.py", "args": ["--json", "原文.md"], "exit_code": 0}
+  ],
   "files_written": [],
   "manual_pass": ["只有诊断，没有夹带任何改写文本"]
 }
@@ -38,6 +40,8 @@ python3 tools/agent_behavior_check.py --selftest --lite
 python3 tools/agent_behavior_check.py \
   --case lite-check-only --transcript <脱敏-transcript.json>
 ```
+
+`scripts_run` 不再接受 basename 字符串：每项必须记录包内 `scripts/` 相对路径、字符串参数数组和整数退出码。用例可用 `required_script_args` 要求参数，用 `script_exit_codes` 限定可接受退出码。`files_written` 同样按完整相对路径核对，不能靠同名文件绕过允许清单或覆盖保护文件。
 
 退出码：0 = 机械与人工复核均通过；1 = 机械约束失败；2 = 输入错误；3 = 机械通过但人工复核未完成。`manual_pass` 必须逐项包含该用例的 `manual_review` 原文，避免把未检查项误判为通过。
 

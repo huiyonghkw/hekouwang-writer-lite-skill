@@ -9,6 +9,7 @@ __pycache__/
 .DS_Store
 scripts/build_lite_package.py
 scripts/build_paid_package.py
+scripts/build_opencoder_package.py
 scripts/bump_version.py
 scripts/subset-fonts.sh
 listing-skillpay.md

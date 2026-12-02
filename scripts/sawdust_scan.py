@@ -86,11 +86,11 @@ def scan(text):
     total = 0
     for cat, words in CATEGORIES.items():
         hits = {}
-        for w in words:
-            n = text.count(w)
-            if n:
-                hits[w] = n
-                total += n
+        pattern = re.compile("|".join(re.escape(word) for word in sorted(words, key=len, reverse=True)))
+        for match in pattern.finditer(text):
+            word = match.group(0)
+            hits[word] = hits.get(word, 0) + 1
+            total += 1
         if hits:
             findings[cat] = hits
     return findings, total
@@ -128,6 +128,7 @@ def selftest():
         ("锯末文本", "这是一个非常值得注意的事实；它不仅很强大，而且还很高效，"
                   "能够一站式地、全方位地、无缝地解决很多问题。", 7),
         ("模态保留", "月养老金约668元，以核定为准，待核实。", 0),
+        ("长短词不重复计数", "值得注意的是，这个事实已经核实。", 1),
     ]
     ok = True
     for name, text, min_hits in cases:
@@ -136,6 +137,10 @@ def selftest():
         ok = ok and good
         print(f"  [{'PASS' if good else 'FAIL'}] {name}"
               f"（要求命中 {'≥' + str(min_hits) if min_hits else '0'}，实际 {total}）")
+    overlap_findings, overlap_total = scan("值得注意的是")
+    overlap_ok = overlap_total == 1 and overlap_findings["ai连接词"] == {"值得注意的是": 1}
+    ok = ok and overlap_ok
+    print(f"  [{'PASS' if overlap_ok else 'FAIL'}] 长短词只命中一次且不重复累计")
     # 假靶心候选：三种模式各命中一次；无触发词/跨行不命中；泛指词给提示。
     contrast_cases = [
         ("不是A而是B", "不是传统工具只管语法，而是我们的产品更全面。", 1, True),
@@ -155,6 +160,13 @@ def selftest():
 
     print("selftest:", "全部通过" if ok else "有失败项")
     return 0 if ok else 1
+
+
+def print_read_error(path, error, json_output):
+    if json_output:
+        print(json.dumps({"path": path, "error": "read_failed", "message": str(error)}, ensure_ascii=False))
+    else:
+        print(f"读取失败：{path}（{error}）", file=sys.stderr)
 
 
 def main(argv=None):
@@ -177,11 +189,15 @@ def main(argv=None):
             try:
                 with open(f, encoding="utf-8") as fh:
                     texts.append((f, fh.read()))
-            except OSError as e:
-                print(f"读取失败：{f}（{e}）", file=sys.stderr)
+            except (OSError, UnicodeError) as e:
+                print_read_error(f, e, args.json)
                 return 2
     else:
-        texts.append(("<stdin>", sys.stdin.read()))
+        try:
+            texts.append(("<stdin>", sys.stdin.read()))
+        except UnicodeError as e:
+            print_read_error("<stdin>", e, args.json)
+            return 2
 
     results = []
     for path, text in texts:

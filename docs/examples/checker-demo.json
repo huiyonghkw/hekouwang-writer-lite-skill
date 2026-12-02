@@ -11,31 +11,25 @@
     "check_fidelity": {
       "path": "docs/examples/checker-demo.md",
       "errors": [
-        "L5 乘法不符：67×12 = 804，文中写 39750"
+        "L5 乘法不符：3866.67×12 = 46400.04，文中写 39750"
       ]
     },
     "sentence_load": {
       "path": "docs/examples/checker-demo.md",
       "sentences": 3,
-      "cjk": 95,
+      "cjk": 114,
       "warn": 45,
       "split": 60,
-      "over": [],
-      "warn_items": [
+      "over": [
         {
           "line": 3,
-          "len": 53,
-          "sentence": "参保人 2026 年 12 月满 60 岁时只有 14 年缴费，2027 年保费不能提前缴，只能当年缴，年底才满 15 年，待遇从次月起发，具体时间和缴费记录仍需逐项核对。",
+          "len": 66,
+          "sentence": "参保人到法定领取年龄时缴费年限不足，后续保费不能提前缴，只能按经办口径逐年办理，待遇起始时间仍需结合缴费记录逐项核对，具体月份目前尚不能确定。",
           "release": null
         }
       ],
+      "warn_items": [],
       "stacked": [
-        {
-          "line": 3,
-          "len": 53,
-          "sentence": "参保人 2026 年 12 月满 60 岁时只有 14 年缴费，2027 年保费不能提前缴，只能当年缴，年底才满 15 年，待遇从次月起发，具体时间和缴费记录仍需逐项核对。",
-          "release": null
-        },
         {
           "line": 5,
           "len": 24,
@@ -44,17 +38,16 @@
         }
       ],
       "nested": [],
-      "hard": 0
+      "hard": 1
     },
     "sawdust_scan": {
       "path": "docs/examples/checker-demo.md",
-      "cjk": 105,
-      "hits": 2,
-      "density": 19.05,
+      "cjk": 124,
+      "hits": 1,
+      "density": 8.06,
       "findings": {
         "ai连接词": {
-          "值得注意的是": 1,
-          "值得注意": 1
+          "值得注意的是": 1
         }
       },
       "threshold": 3.0,

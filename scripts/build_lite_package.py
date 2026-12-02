@@ -2,6 +2,7 @@
 """按白名单构建可复现的 Lite 安装包。"""
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -56,7 +57,8 @@ def public_files():
 def build_zip(out):
     files = public_files()
     out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name(out.name + ".tmp")
+    with tempfile.NamedTemporaryFile(prefix=out.name + ".", suffix=".tmp", dir=out.parent, delete=False) as fh:
+        tmp = Path(fh.name)
     try:
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
             for rel in files:
@@ -102,7 +104,12 @@ def selftest():
             assert len([rel for rel in files if rel.startswith("references/")]) == 8
             assert f"{ARC_ROOT}/scripts/build_lite_package.py" not in zf.namelist()
             assert f"{ARC_ROOT}/scripts/build_paid_package.py" not in zf.namelist()
-    print("selftest: 全部通过（白名单、4 脚本、8 参考、用户 README、无作者工具）")
+        race = Path(tmp) / "race.zip"
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(lambda _: build_zip(race), range(2)))
+        verify_zip(race)
+        assert not list(Path(tmp).glob("*.tmp"))
+    print("selftest: 全部通过（白名单、4 脚本、8 参考、用户 README、无作者工具、并发构建隔离）")
     return 0
 
 

@@ -43,8 +43,9 @@ for f in edition/scripts/*.py; do python3 "$f" --selftest || exit 1; done
 python3 scripts/bump_version.py <version>
 python3 scripts/bump_version.py --check
 
-# 构建 Lite 与专业版渠道包
+# 构建 Lite、OpenCoder 与专业版渠道包
 python3 scripts/build_lite_package.py
+python3 scripts/build_opencoder_package.py
 python3 scripts/build_paid_package.py --out "dist/skillpay/hekouwang-writer-skill-$(cat edition/VERSION)-paid.zip"
 
 # 最终产物、链接、数量、版本与发布副本验收（包含官网 docs_check）
@@ -70,9 +71,10 @@ python3 -m http.server 8788 --directory docs
 ## 构建边界
 
 - `build_lite_package.py` 按白名单打包根 `README.md`、`SKILL.md`、许可、变更记录、`_meta.json` 清单和示例。
+- `build_opencoder_package.py` 复用同一 Lite 白名单，在 ZIP 内容层替换站外分发、购买和升版引导，输出自包含的 OpenCoder 净化包；主仓源码和其他渠道包不变。
 - `build_paid_package.py` 先拷 Lite 底座，再叠加 `edition/`，替换名称、描述、README 与许可，删除 `lite-only` 段落。
 - `.clawhubignore` 排除维护文档、产品页、货架物料、作者工具、`edition/`、`roadmap/`、`services/` 和 `dist/`。
-- `tools/release_check.py` 动态读取当前版本，重新构建两个写作包，在解压目录运行自检，检查最终包链接与渠道副本内容哈希。
+- `tools/release_check.py` 动态读取当前版本，重新构建 Lite、OpenCoder、Pro 三个写作渠道包，在解压目录运行自检，检查最终包链接、OpenCoder 禁用词与渠道副本内容哈希。
 
 ## CI 与行为验收
 

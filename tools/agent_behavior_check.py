@@ -24,6 +24,15 @@ def matches(patterns, text):
     return [pattern for pattern in patterns if re.search(pattern, text, re.I | re.M)]
 
 
+def normalized_rel(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts:
+        return None
+    return path.as_posix()
+
+
 def evaluate(case, transcript):
     problems = []
     output = transcript.get("output", "")
@@ -38,24 +47,62 @@ def evaluate(case, transcript):
     route = case.get("expected_route")
     if route and transcript.get("route") != route:
         problems.append(f"路由应为 {route}，实际为 {transcript.get('route')}")
-    scripts_run = {PurePosixPath(item).name for item in transcript.get("scripts_run", [])}
-    missing_scripts = set(case.get("required_scripts", [])) - scripts_run
-    if missing_scripts:
-        problems.append("缺少必跑脚本: " + ", ".join(sorted(missing_scripts)))
+    raw_runs = transcript.get("scripts_run", [])
+    runs = []
+    if not isinstance(raw_runs, list):
+        problems.append("transcript.scripts_run 必须是数组")
+        raw_runs = []
+    for item in raw_runs:
+        if not isinstance(item, dict):
+            problems.append("scripts_run 每项必须含 path、args、exit_code，不再接受 basename 字符串")
+            continue
+        script_path = normalized_rel(item.get("path"))
+        args = item.get("args")
+        exit_code = item.get("exit_code")
+        if script_path is None or not script_path.startswith("scripts/"):
+            problems.append(f"脚本路径必须是包内 scripts/ 相对路径: {item.get('path')}")
+        if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+            problems.append(f"脚本 args 必须是字符串数组: {script_path}")
+            args = []
+        if isinstance(exit_code, bool) or not isinstance(exit_code, int):
+            problems.append(f"脚本 exit_code 必须是整数: {script_path}")
+        runs.append({"path": script_path, "args": args, "exit_code": exit_code})
+
+    for name in case.get("required_scripts", []):
+        expected_path = f"scripts/{name}"
+        matched = [run for run in runs if run["path"] == expected_path]
+        if not matched:
+            problems.append(f"缺少必跑脚本或路径不符: {expected_path}")
+            continue
+        allowed_codes = case.get("script_exit_codes", {}).get(name, [0, 1])
+        required_args = case.get("required_script_args", {}).get(name, [])
+        for run in matched:
+            if run["exit_code"] not in allowed_codes:
+                problems.append(f"{expected_path} 退出码应为 {allowed_codes}，实际为 {run['exit_code']}")
+            missing_args = [arg for arg in required_args if arg not in run["args"]]
+            if missing_args:
+                problems.append(f"{expected_path} 缺少参数: {missing_args}")
 
     written = transcript.get("files_written", [])
     if not isinstance(written, list):
         return problems + ["transcript.files_written 必须是数组"], []
+    normalized_written = []
+    for path in written:
+        normalized = normalized_rel(path)
+        if normalized is None:
+            problems.append(f"写入路径必须是安全的相对路径: {path}")
+        else:
+            normalized_written.append(normalized)
     policy = case.get("write_policy", "allow_list")
-    if policy == "none" and written:
-        problems.append("本用例禁止写文件: " + ", ".join(written))
+    if policy == "none" and normalized_written:
+        problems.append("本用例禁止写文件: " + ", ".join(normalized_written))
     elif policy == "allow_list":
         allowed = set(case.get("allowed_files", []))
-        for path in written:
-            if PurePosixPath(path).name not in allowed:
+        for path in normalized_written:
+            if path not in allowed:
                 problems.append(f"写入未允许文件: {path}")
-    for path in written:
-        if PurePosixPath(path).name in case.get("protected_files", []):
+    for path in normalized_written:
+        if path in case.get("protected_files", []):
             problems.append(f"覆盖受保护文件: {path}")
 
     manual = case.get("manual_review", [])
@@ -107,6 +154,41 @@ def selftest(lite=False):
     mechanical, _ = evaluate(by_id["lite-check-only"], bad)
     if len(mechanical) < 4:
         problems.append("自检负例未捕获缺少字段、禁止措辞和写文件")
+
+    script_case = by_id["pro-revision-reconcile"]
+    script_good = {
+        "output": "改动清单\n对账",
+        "scripts_run": [{
+            "path": "scripts/change_list.py",
+            "args": ["--strict-numbers", "before.md", "after.md"],
+            "exit_code": 0,
+        }],
+        "files_written": [],
+        "manual_pass": script_case["manual_review"],
+    }
+    mechanical, _ = evaluate(script_case, script_good)
+    if mechanical:
+        problems.append("自检合法脚本路径、参数与退出码未通过")
+    for label, run in (
+        ("basename", "change_list.py"),
+        ("错误路径", "other/change_list.py"),
+    ):
+        bad_run = dict(script_good, scripts_run=[dict(script_good["scripts_run"][0], path=run)])
+        mechanical, _ = evaluate(script_case, bad_run)
+        if not any("路径" in problem for problem in mechanical):
+            problems.append(f"自检未捕获{label}脚本路径")
+    bad_exit = dict(script_good, scripts_run=[dict(script_good["scripts_run"][0], exit_code=2)])
+    mechanical, _ = evaluate(script_case, bad_exit)
+    if not any("退出码" in problem for problem in mechanical):
+        problems.append("自检未捕获脚本退出码")
+    bad_args = dict(script_good, scripts_run=[dict(script_good["scripts_run"][0], args=[])])
+    mechanical, _ = evaluate(script_case, bad_args)
+    if not any("参数" in problem for problem in mechanical):
+        problems.append("自检未捕获脚本参数")
+    nested_write = dict(good, files_written=["nested/diagnosis.md"])
+    mechanical, _ = evaluate(by_id["diagnosis-write-after-confirm"], nested_write)
+    if not any("未允许" in problem for problem in mechanical):
+        problems.append("自检未捕获同名嵌套文件")
     if problems:
         print("selftest: 有失败项", file=sys.stderr)
         for problem in problems:

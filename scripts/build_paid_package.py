@@ -28,6 +28,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +45,9 @@ PUBLIC_TOP_DIRS = ("scripts", "references", "examples")
 # 付费包不该出现的措辞：免费版残留、包外权威、内部渠道名。
 PAID_BANNED_PHRASES = (
     "见第八节",
+    "复杂（付费）",
+    "装付费版复杂档",
+    "七之二",
     "SKILL.md 1.2 节",
     "AGENTS 一票否决",
     "AGENTS 红线",
@@ -286,7 +290,8 @@ def apply_paid_meta(dest):
     with open(skill_path, encoding="utf-8") as fh:
         text = fh.read()
     text = strip_lite_blocks(text)
-    text = text.replace("## 七、边界与付费版", "## 七、边界", 1)
+    text = re.sub(r"(?m)^\| 复杂（付费） \|.*\n", "", text, count=1)
+    text = text.replace("## 七、边界与付费版", "## 八、边界", 1)
 
     text, n_note = re.subn(r"(?m)^> \*\*本版\*\*：.*$", lambda m: header_note, text, count=1)
     if n_note != 1:
@@ -542,41 +547,52 @@ def main(argv=None):
                   file=sys.stderr)
             return 2
 
-    build_dir = os.path.join(EDITION, ".build", "hekouwang-writer-skill")
-    if os.path.exists(os.path.join(EDITION, ".build")):
-        shutil.rmtree(os.path.join(EDITION, ".build"))
-    os.makedirs(build_dir, exist_ok=True)
-
-    n_public = copy_public(build_dir)
-    added = copy_paid_assets(build_dir)
-
-    inject_section(os.path.join(build_dir, "SKILL.md"))
-    set_skill_version(os.path.join(build_dir, "SKILL.md"), version)
-    set_meta(os.path.join(build_dir, "_meta.json"), version, added)
-    add_edition_note(build_dir, version, added)
-    if not replace_asset(build_dir, "README.md", EDITION_README):
-        raise SystemExit("缺少 edition/README.paid.md")
-    if not replace_asset(build_dir, "LICENSE", EDITION_LICENSE):
-        raise SystemExit("缺少 edition/LICENSE.paid")
-    apply_paid_meta(build_dir)
-
-    problems = verify_package(build_dir, version)
-    if problems:
-        print("未出包：先修上面的自检问题。", file=sys.stderr)
-        return 1
-
-    out = args.out or os.path.join(ROOT, "dist", version, f"hekouwang-writer-skill-{version}-paid.zip")
+    out = os.path.abspath(
+        args.out or os.path.join(ROOT, "dist", version, f"hekouwang-writer-skill-{version}-paid.zip")
+    )
     if os.path.exists(out) and not args.force:
         print(f"输出已存在：{out}；确认未发布且确需覆盖时加 --force", file=sys.stderr)
         return 2
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    n_zip = zip_tree(build_dir, out, "hekouwang-writer-skill")
 
-    size = os.path.getsize(out) / 1024 / 1024
-    print(f"公开文件 {n_public} 个，付费增量 {len(added)} 个")
-    print(f"打包完成：{out}")
-    print(f"包内 {n_zip} 个文件，{size:.2f} MB，版本 {version}")
-    print_upload_checklist(build_dir, version)
+    with tempfile.TemporaryDirectory(prefix=".build-", dir=EDITION) as tmp_dir:
+        build_dir = os.path.join(tmp_dir, "hekouwang-writer-skill")
+        os.makedirs(build_dir)
+        n_public = copy_public(build_dir)
+        added = copy_paid_assets(build_dir)
+
+        inject_section(os.path.join(build_dir, "SKILL.md"))
+        set_skill_version(os.path.join(build_dir, "SKILL.md"), version)
+        set_meta(os.path.join(build_dir, "_meta.json"), version, added)
+        add_edition_note(build_dir, version, added)
+        if not replace_asset(build_dir, "README.md", EDITION_README):
+            raise SystemExit("缺少 edition/README.paid.md")
+        if not replace_asset(build_dir, "LICENSE", EDITION_LICENSE):
+            raise SystemExit("缺少 edition/LICENSE.paid")
+        apply_paid_meta(build_dir)
+
+        problems = verify_package(build_dir, version)
+        if problems:
+            print("未出包：先修上面的自检问题。", file=sys.stderr)
+            return 1
+
+        fd, tmp_zip = tempfile.mkstemp(prefix=".tmp-", suffix=".zip", dir=os.path.dirname(out))
+        os.close(fd)
+        try:
+            n_zip = zip_tree(build_dir, tmp_zip, "hekouwang-writer-skill")
+            with zipfile.ZipFile(tmp_zip) as zf:
+                if zf.testzip() is not None:
+                    raise ValueError("ZIP CRC 校验失败")
+            os.replace(tmp_zip, out)
+        finally:
+            if os.path.exists(tmp_zip):
+                os.unlink(tmp_zip)
+
+        size = os.path.getsize(out) / 1024 / 1024
+        print(f"公开文件 {n_public} 个，付费增量 {len(added)} 个")
+        print(f"打包完成：{out}")
+        print(f"包内 {n_zip} 个文件，{size:.2f} MB，版本 {version}")
+        print_upload_checklist(build_dir, version)
     return 0
 
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){document.documentElement.classList.add('js');try{var s=localStorage.getItem('hkw-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();</script>
-<meta name="description" content="会勇禾口王 · 写作技能：对得上账的中文写作质控。免费版 4 个检查器开源可用；专业版 11 个只报告不改写的脚本、证据纪律、文体规范与八套场景包，¥9.9 / 30 天订阅；也可按次体检，¥1 / 次。">
+<meta name="description" content="会勇禾口王 · 写作技能：对得上账的中文写作质控。免费版 4 个检查器开源可用；专业版 11 个只报告不改写的脚本、证据纪律、文体规范与八套场景包，¥9.9 / 30 天订阅；按次体检服务已部署，支付链路待验收。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f7f8f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
           "name": "我的文档内容会被上传吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lite 与专业版脚本在本地运行，不上传正文。按次体检是独立远端服务，会把正文发送到服务器检查。"
+            "text": "Lite 与专业版脚本在本地运行，不上传正文。按次体检是独立远端服务，会把正文发送到服务器检查；报告中的原句片段随订单库保存，订单库不自动过期，每日备份保留 30 天。服务已部署，支付链路待验收。"
           }
         },
         {
@@ -428,7 +428,7 @@ img,svg{display:block}
 .flow b{padding:6px 8px;border-radius:5px;background:#22322c;color:var(--mint);font-weight:650}
 .flow em{font-style:normal;color:#5d5a52}
 
-/* ============ 真实案例 ============ */
+/* ============ 合成示例 ============ */
 .case-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:64px;align-items:center}
 .case-copy h2{margin:16px 0 0;font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
 .case-copy .lead{margin:18px 0 0;font-size:16px;line-height:1.85;color:var(--muted);max-width:38em}
@@ -884,7 +884,7 @@ img,svg{display:block}
       <a href="#laws">三条铁律</a>
       <a href="#modes">两种模式</a>
       <a href="#outcomes">交付</a>
-      <a href="#case">真实案例</a>
+      <a href="#case">合成示例</a>
       <a href="#plans">订阅</a>
       <a href="#install">开始</a>
       <button class="theme-toggle" type="button" aria-label="切换亮色 / 暗色" title="切换亮色 / 暗色"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.1A8.6 8.6 0 0 1 9.9 3.6 8.6 8.6 0 1 0 20.4 14.1Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><a class="btn btn-accent btn-sm" href="#plans">¥9.9 / 30 天</a>
@@ -896,7 +896,7 @@ img,svg{display:block}
       <a href="#laws">三条铁律</a>
       <a href="#modes">两种模式</a>
       <a href="#outcomes">交付</a>
-      <a href="#case">真实案例</a>
+      <a href="#case">合成示例</a>
       <a href="#plans">订阅</a>
       <a href="#install">开始</a>
       <a href="#plans">¥9.9 / 30 天 · 订阅</a>
@@ -928,7 +928,7 @@ img,svg{display:block}
           <div class="hero-scope reveal" style="--d:.24s;opacity:.7">
             <b style="color:var(--faint)">不适合</b><span style="border-color:var(--line-2);color:var(--faint)">无素材营销</span><span style="border-color:var(--line-2);color:var(--faint)">诗歌小说</span><span style="border-color:var(--line-2);color:var(--faint)">英文</span>
           </div>
-          <p class="hero-foot reveal" style="--d:.26s">真实案例：一份家庭养老文档，近 7000 元的数字错算被拦下。<a href="#case" style="color:var(--green);font-weight:600;margin-left:4px">看完整证据链 →</a></p>
+          <p class="hero-foot reveal" style="--d:.26s">合成示例：一份家庭养老文档，近 7000 元的数字错算被拦下。<a href="#case" style="color:var(--green);font-weight:600;margin-left:4px">看完整证据链 →</a></p>
         </div>
 
         <div class="audit-wrap reveal" style="--d:.2s">
@@ -939,14 +939,14 @@ img,svg{display:block}
               <span class="audit-state" id="audit-state">待扫描</span>
             </div>
             <div class="audit-doc" id="audit-doc">
-              <p>材料包括缴费记录、电话核实笔记和政策摘录。<mark class="m-long">参保人 2026 年 12 月满 60 岁时只有 14 年缴费，2027 年保费不能提前缴，只能当年缴，年底才满 15 年，待遇从次月起发，具体时间和缴费记录仍需逐项核对。</mark></p>
+              <p>材料包括缴费记录、电话核实笔记和政策摘录。<mark class="m-long">参保人到法定领取年龄时缴费年限不足，后续保费不能提前缴，只能按经办口径逐年办理，待遇起始时间仍需结合缴费记录逐项核对，具体月份目前尚不能确定。</mark></p>
               <p><mark class="m-sawdust">值得注意的是</mark>，补差总额按 <mark class="m-num">39,750</mark> 元测算，<mark class="m-modal">约 661 元/月</mark>。</p>
-              <p>以上信息来自 <mark class="m-source">恩阳区城乡局电话核实</mark>。</p>
+              <p>以上信息来自 <mark class="m-source">某地经办窗口电话核实</mark>。</p>
               <div class="audit-scan" aria-hidden="true"></div>
             </div>
             <ul class="audit-findings" aria-label="检查结果">
-              <li><span class="tag red">check_fidelity · 硬错误</span><span>补差总额 39,750 与复算不符；按方案 A 复算，12 年补差 46,400。</span></li>
-              <li><span class="tag amber">sentence_load · 告警</span><span>单句过长，四个时间点挤在一起，建议拆成三句。</span></li>
+              <li><span class="tag red">check_fidelity · 硬错误</span><span>补差总额 39,750 与复算不符；按方案 A 复算，示例补差 46,400。</span></li>
+              <li><span class="tag amber">sentence_load · 告警</span><span>单句过长，多个办理判断挤在一起，建议按语义拆句。</span></li>
               <li><span class="tag amber">sawdust_scan · 告警</span><span>「值得注意的是」命中锯末词，短文密度超过 3 处/千字。</span></li>
               <li><span class="tag green">模态保留 · 通过</span><span>「约 661 元/月」不改成确定数，估算不是核定值。</span></li>
             </ul>
@@ -982,7 +982,7 @@ img,svg{display:block}
           <div class="law-stage">
             <div class="stage-row">
               <p>补差标准为每年 <b>4,000 元</b>。</p>
-              <span class="source-chip">来源 · 恩阳区城乡局电话 · 无链接</span>
+              <span class="source-chip">来源 · 某地经办窗口电话 · 无链接</span>
             </div>
             <div class="stage-row is-dim">
               <p>基础养老金将随政策上调。</p>
@@ -1014,7 +1014,7 @@ img,svg{display:block}
           <div class="law-stage">
             <div class="diff-line" aria-live="polite">
               <span class="diff-del">已确认</span>
-              <span class="diff-add">恩阳区城乡局已确认</span>
+              <span class="diff-add">某地经办窗口已确认</span>
             </div>
             <div class="diff-foot">
               <span class="diff-status">改动 1 处 · 可回退</span>
@@ -1133,18 +1133,18 @@ img,svg{display:block}
     </div>
   </section>
 
-  <!-- ============ 真实案例 ============ -->
+  <!-- ============ 合成示例 ============ -->
   <section class="section" id="case">
     <div class="shell">
       <div class="case-grid">
         <div class="case-copy reveal">
-          <p class="eyebrow">04 · 真实案例</p>
+          <p class="eyebrow">04 · 合成示例</p>
           <h2>一笔 39,750 的错算，<br>是怎么被拦下的。</h2>
           <p class="lead">家庭养老保险提档补差。材料是缴费记录、电话核实笔记和政策摘录，口径不一，有的只有电话、没有网页链接。</p>
           <ol class="case-steps">
             <li><span class="n">01</span><span><b>先问清楚。</b>读者是不懂社保的家属，目的是 12 月去窗口前定档次。</span></li>
-            <li><span class="n">02</span><span><b>再拆句补出处。</b>一句话里四个时间点，拆开；「已确认」补成「恩阳区城乡局已确认」。</span></li>
-            <li><span class="n">03</span><span><b>最后独立复算。</b>12 年补差 39,750 改成 46,400；需自筹 46,400 + 4,000 × 3 = 58,400，和表内数字咬合。</span></li>
+            <li><span class="n">02</span><span><b>再拆句补出处。</b>一句话里四个时间点，拆开；「已确认」补成「某地经办窗口已确认」。</span></li>
+            <li><span class="n">03</span><span><b>最后独立复算。</b>示例补差 39,750 改成 46,400；需自筹 46,400 + 4,000 × 3 = 58,400，和表内数字咬合。</span></li>
           </ol>
           <a class="case-link" href="cases/family-pension-case.html">读完整证据链 <span aria-hidden="true">→</span></a>
         </div>
@@ -1155,7 +1155,7 @@ img,svg{display:block}
             <table class="ledger-table">
               <tbody>
                 <tr>
-                  <td class="label">12 年补差（方案 A）</td>
+                  <td class="label">示例补差（方案 A）</td>
                   <td class="val"><span class="wrong">39,750</span></td>
                   <td class="val right" id="case-right">46,400</td>
                 </tr>
@@ -1220,6 +1220,7 @@ img,svg{display:block}
         <h2>一次订阅，<br>拿到整套质控台。</h2>
         <p class="sub">免费版 4 个脚本；专业版 11 个脚本、8 套场景包（办事指南 / 项目报告 / 长文写作 / 调研报告 / 执行计划 / 技术文档 / PRD 规格书 / 会议纪要）<br>单篇文档、整本稿子、<span class="nw">一个目录</span>、一篇长文，用同一套规则。</p>
       </div>
+      <p class="notice reveal"><strong>发布状态：</strong>Lite 2.2.3 已发布 ClawHub，Pro 2.2.3 已发布 SkillPay（当前 v18），均已完成发布回读；OpenCoder 净化版已提交审核，按次客户端 2.2.2 待提审。服务 0.2.2 已部署，健康检查与未付款幂等回读通过，真实支付未验证。各渠道实际上线能力以平台回读为准。</p>
 
       <div class="plan-grid">
         <article class="plan reveal" style="--d:.04s">
@@ -1276,7 +1277,7 @@ img,svg{display:block}
               <span class="plan-kicker">PAY PER CHECK · 按次</span>
               <h3>按次体检</h3>
               <div class="plan-price"><span>¥1</span><small>/ 次</small></div>
-              <p class="plan-note">单篇 ≤ 2 万字 · 只检查不改写 · 不订阅 · 不是专业版 11 脚本包</p>
+              <p class="plan-note">服务 0.2.2 已部署 · 客户端 2.2.2 未提审、真实支付未验证 · 不是专业版 11 脚本包</p>
             </div>
           </div>
           <ul>
@@ -1287,7 +1288,7 @@ img,svg{display:block}
             <li>只装按次客户端（Node.js 20），不装 11 个脚本</li>
           </ul>
           <div class="plan-actions">
-            <a class="btn btn-accent" href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-writer-skill" target="_blank" rel="noreferrer" data-metric="buy_skillhub">去 SkillHub 按次体检 <span class="arrow">↗</span></a>
+            <a class="btn btn-accent" href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-writer-skill" target="_blank" rel="noreferrer" data-metric="buy_skillhub">查看 SkillHub 商品页（支付链路待验收） <span class="arrow">↗</span></a>
             <span class="fine">商品名：会勇禾口王 · 写作体检（按次）· 偶尔检查选按次，长期写稿选订阅</span>
           </div>
         </article>
@@ -1353,7 +1354,7 @@ img,svg{display:block}
           <a class="btn btn-accent" href="https://skillpay.alipay.com/user/product?merchantId=2088302457563894&amp;productId=P0806000212858939" target="_blank" rel="noreferrer" data-metric="buy_skillpay">去支付宝购买 <span class="arrow">↗</span></a>
           <p class="fine">购买后在同一支付宝账号下查看，订阅期内跟随最新版本。</p>
           <p class="fine"><b>从 Lite 升级：</b>先卸载或禁用 Lite，再装 Pro；两个写作 Skill 不要并存。</p>
-          <p class="fine">不想订阅？<a href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-writer-skill" target="_blank" rel="noreferrer"><b>按次体检 ¥1 / 次 ↗</b></a>，只检查不改写，单篇不超过 2 万字。</p>
+          <p class="fine">不想订阅？<a href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-writer-skill" target="_blank" rel="noreferrer"><b>查看按次商品页（支付链路待验收）↗</b></a>，只检查不改写，单篇不超过 2 万字。</p>
         </article>
 
         <article class="install-card install-card--wide reveal" style="--d:.12s">
@@ -1452,7 +1453,7 @@ python3 &lt;skill&gt;/scripts/doc_lint.py 文档.md</code></pre>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false"><span>我的文档内容会被上传吗？</span><span class="faq-plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>不会。所有脚本都在本地运行，不联网、不上传。你的文档内容只在你自己的设备上处理。按次体检除外——那是远端服务，会把正文发送到服务器检查。</p></div></div>
+          <div class="faq-a"><div><p>不会。所有脚本都在本地运行，不联网、不上传。你的文档内容只在你自己的设备上处理。按次体检除外——那是远端服务，会把正文发送到服务器检查，报告原句片段随订单库保存；订单库不自动过期，每日备份保留 30 天。</p></div></div>
         </div>
       </div>
     </div>
@@ -1476,7 +1477,7 @@ python3 &lt;skill&gt;/scripts/doc_lint.py 文档.md</code></pre>
           <span>会勇禾口王 · 写作体检 · ¥1 / 次 <i>↗</i></span>
         </a>
         <a class="closing-step" href="cases/family-pension-case.html">
-          <b>读真实案例</b>
+          <b>读合成示例</b>
           <span>39,750 怎么被拦下 <i>→</i></span>
         </a>
         <a class="closing-step" href="#laws">

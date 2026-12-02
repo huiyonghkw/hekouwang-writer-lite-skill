@@ -41,6 +41,12 @@ EXPECTED_PACKS = {
     "pack-research-report.md", "pack-execution-plan.md", "pack-tech-docs.md",
     "pack-prd-spec.md", "pack-meeting-notes.md",
 }
+OPENCODER_BANNED_PHRASES = (
+    "ClawHub", "clawhub", "SkillHub", "SkillPay", "腾讯 Skill", "支付宝",
+    "付费版", "专业版", "付费订阅", "装付费", "购买付费",
+    "hekouwang-writer-skill", "huiyonghkw.github.io",
+    "github.com/huiyonghkw/hekouwang-writer-lite-skill",
+)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 REQUIRE_CHANNEL = True
@@ -86,7 +92,7 @@ def check_scripts():
             failed.append(f"{path.relative_to(ROOT)}: {result.stdout[-300:]}")
     if failed:
         return False, "；".join(failed)
-    return True, f"{len(paths)} 个脚本自检通过（11 个用户脚本 + 3 个作者工具）"
+    return True, f"{len(paths)} 个脚本自检通过（11 个用户脚本 + {len(paths) - 11} 个作者工具）"
 
 
 def check_lite_version():
@@ -181,7 +187,9 @@ def check_listing():
         if name not in desc:
             problems.append(f"缺场景包名「{name}」")
     version_log = ROOT / "dist" / "skillpay" / "skillpay.md"
-    if version_log.is_file():
+    if not version_log.is_file():
+        problems.append("dist/skillpay/skillpay.md 缺失，无法确认平台描述已同步")
+    else:
         log_text = version_log.read_text(encoding="utf-8")
         if "## 商品描述（上传 ZIP 后重贴）" not in log_text:
             problems.append("dist/skillpay/skillpay.md 缺商品描述保留区")
@@ -199,12 +207,16 @@ def check_mapping():
     text = read(rel)
     required = (
         "supported", "overclaimed", "missing-locator", "contradicted",
-        "Strength", "可互转映射", "观察", "推断", "未验证", "A/B/C",
+        "Strength", "四套标签分别记录", "观察", "推断", "未验证", "A/B/C", "取证深度",
     )
     missing = [word for word in required if word not in text]
     if missing:
-        return False, "缺映射要素：" + ", ".join(missing)
-    return True, "Verdict/Strength 与证据分级映射要素齐全"
+        return False, "缺分轴要素：" + ", ".join(missing)
+    pack = read("edition/references/pack-research-report.md")
+    for forbidden in ("三套标签分别记录", "两套分级必须能互转"):
+        if forbidden in text or forbidden in pack:
+            return False, f"仍残留机械互转旧口径：{forbidden}"
+    return True, "Verdict、Strength、证据三分与调研取证深度分轴记录，无机械互转旧口径"
 
 
 def strip_code(text):
@@ -304,6 +316,7 @@ def fingerprint(path):
 
 def validate_package(path, edition, extract_dir):
     is_paid = edition == "pro"
+    is_opencoder = edition == "opencoder"
     arc_root = "hekouwang-writer-skill" if is_paid else "hekouwang-writer-lite-skill"
     expected_scripts = 11 if is_paid else 4
     expected_refs = 21 if is_paid else 8
@@ -331,9 +344,34 @@ def validate_package(path, edition, extract_dir):
                     problems.append(f"缺 {rel}")
         if f"{arc_root}/DEVELOPMENT.md" in names:
             problems.append("维护文档进入安装包")
-        for author_tool in ("build_lite_package.py", "build_paid_package.py", "bump_version.py"):
+        for author_tool in ("build_lite_package.py", "build_paid_package.py", "build_opencoder_package.py", "bump_version.py"):
             if f"{arc_root}/scripts/{author_tool}" in names:
                 problems.append(f"作者工具进入安装包: {author_tool}")
+        if is_paid:
+            for phrase in ("复杂（付费）", "装付费版复杂档", "七之二"):
+                if phrase in skill:
+                    problems.append(f"Pro 路由残留: {phrase}")
+            if not ("## 七、付费版扩展" in skill and "## 八、边界" in skill):
+                problems.append("Pro 章节顺序或标题不符")
+            elif skill.index("## 七、付费版扩展") > skill.index("## 八、边界"):
+                problems.append("Pro 付费扩展章节位置倒置")
+            for pack in EXPECTED_PACKS:
+                if f"{arc_root}/references/{pack}" not in names:
+                    problems.append(f"Pro 缺场景包: {pack}")
+        else:
+            boundary = "本包不附场景包" if is_opencoder else "免费版不附场景包"
+            if boundary not in skill:
+                problems.append(f"{edition} 未明确场景包边界")
+            if any(name.startswith(f"{arc_root}/references/pack-") for name in names):
+                problems.append(f"{edition} 包误含 Pro 场景包")
+            if is_opencoder:
+                for name in names:
+                    if not name.endswith((".md", ".json", ".py")):
+                        continue
+                    text = zf.read(name).decode("utf-8")
+                    for phrase in OPENCODER_BANNED_PHRASES:
+                        if phrase in text:
+                            problems.append(f"OpenCoder 禁用引导残留 {name}: {phrase}")
         problems.extend(markdown_link_problems(zip_documents(zf)))
         zf.extractall(extract_dir)
 
@@ -354,9 +392,13 @@ def check_artifacts(lite_only=False):
         tmp = Path(tmp)
         lite = tmp / "lite.zip"
         pro = tmp / "pro.zip"
+        opencoder = tmp / "opencoder.zip"
         builds = [("Lite", [sys.executable, "scripts/build_lite_package.py", "--out", str(lite)])]
         if not lite_only:
-            builds.append(("Pro", [sys.executable, "scripts/build_paid_package.py", "--out", str(pro)]))
+            builds.extend((
+                ("Pro", [sys.executable, "scripts/build_paid_package.py", "--out", str(pro)]),
+                ("OpenCoder", [sys.executable, "scripts/build_opencoder_package.py", "--out", str(opencoder)]),
+            ))
         for name, command in builds:
             result = run(command)
             if result.returncode != 0:
@@ -367,6 +409,7 @@ def check_artifacts(lite_only=False):
         problems.extend(validate_package(lite, "lite", tmp / "lite-src"))
         if not lite_only:
             problems.extend(validate_package(pro, "pro", tmp / "pro-src"))
+            problems.extend(validate_package(opencoder, "opencoder", tmp / "opencoder-src"))
 
         lite_second = tmp / "lite-2.zip"
         run([sys.executable, "scripts/build_lite_package.py", "--out", str(lite_second)])
@@ -377,11 +420,16 @@ def check_artifacts(lite_only=False):
             run([sys.executable, "scripts/build_paid_package.py", "--out", str(pro_second)])
             if pro.read_bytes() != pro_second.read_bytes():
                 problems.append("Pro 两次构建哈希不一致")
+            opencoder_second = tmp / "opencoder-2.zip"
+            run([sys.executable, "scripts/build_opencoder_package.py", "--out", str(opencoder_second)])
+            if opencoder.read_bytes() != opencoder_second.read_bytes():
+                problems.append("OpenCoder 两次构建哈希不一致")
 
         if not lite_only and REQUIRE_CHANNEL:
             channels = {
                 "Lite": (dist / "clawhub" / f"hekouwang-writer-lite-skill-{version}.zip", lite),
                 "Pro": (dist / "skillpay" / f"hekouwang-writer-skill-{version}-paid.zip", pro),
+                "OpenCoder": (dist / "opencoder" / f"hekouwang-writer-lite-skill-{version}-opencoder.zip", opencoder),
             }
             for name, (published, fresh) in channels.items():
                 if not published.is_file():
@@ -394,7 +442,7 @@ def check_artifacts(lite_only=False):
     if lite_only:
         return True, "Lite 最终包、包内自检、链接与确定性构建全部通过"
     suffix = "与渠道副本" if REQUIRE_CHANNEL else "（CI 模式，不要求既有渠道副本）"
-    return True, f"Lite/Pro 最终包、包内自检、链接、确定性构建{suffix}全部通过"
+    return True, f"Lite/Pro/OpenCoder 最终包、包内自检、链接、渠道禁用词、确定性构建{suffix}全部通过"
 
 
 def check_lite_artifacts():
@@ -429,7 +477,7 @@ CHECKS = (
     ("源码脚本自检", check_scripts),
     ("数量词一致性", check_counts),
     ("listing 对齐", check_listing),
-    ("分级映射", check_mapping),
+    ("证据分轴", check_mapping),
     ("CHANGELOG", check_changelog),
     ("行为用例自检", check_behavior),
     ("官网验收", check_docs),
@@ -451,6 +499,8 @@ def print_release_commands():
     print("\n=== 人工发布路径（不会自动执行） ===")
     print(f"Lite 渠道包：dist/clawhub/hekouwang-writer-lite-skill-{version}.zip")
     print(f"Pro 渠道包：dist/skillpay/hekouwang-writer-skill-{version}-paid.zip")
+    print(f"OpenCoder 渠道包：dist/opencoder/hekouwang-writer-lite-skill-{version}-opencoder.zip")
+    print("OpenCoder：使用净化 Lite 包与 dist/opencoder/opencoder.md，禁止带站外分发和付费引导。")
     print("ClawHub：发布主仓 Lite 树，必须设置 categories/topics，发布后回读。")
     print("SkillPay：上传上述 Pro zip，商品名与描述以 listing-skillpay.md 为准。")
     print("SkillHub：独立版本线，见 services/skillhub-402/README.md；不要复用写作技能版本。")

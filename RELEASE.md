@@ -4,7 +4,7 @@
 >
 > 写作技能版本真源是 [`edition/VERSION`](edition/VERSION)，升级用 `python3 scripts/bump_version.py <version>`；按次客户端和服务镜像各自独立版本。
 >
-> 最后更新：2026-11-27。
+> 最后更新：2026-12-02。
 
 ## 一、三个产品，不是三个版本
 
@@ -20,20 +20,22 @@
 
 | 产物 | 本地源码 | 本地新包 | 审核 / 线上状态 |
 |---|---|---|---|
-| 写作技能 Lite | 2.2.1 | 2.2.1，已构建并通过最终验收 | ClawHub latest **2.2.1**，扫描 **clean**；28 文件与真实安装自检已回读，发布记录见 `dist/clawhub/clawhub.md` |
-| 写作技能 Pro | 2.2.1 | 2.2.1，已构建并通过最终验收 | SkillPay 后台待核实；本地历史记录为线上 2.0.7，公开购买页只能读到通用说明 |
-| 按次客户端 | 2.2.0 | 2.2.0，已构建并通过确定性构建验收 | 2.1.1 已于 2026-11-27 提交审核；线上版本待后台核实，本地历史记录为 2.1.0 |
-| 按次服务镜像 | 0.2.0 | 本地构建与镜像内 smoke test 通过 | 尚未推送或部署；线上服务版本与真实支付链路待核实 |
+| 写作技能 Lite | 2.2.3 | 2.2.3 发布包，与线上 28 个产品文件逐文件 SHA256 一致 | ClawHub latest **2.2.3**，moderation **clean**，真实安装与包内自检已回读；SkillSpector 对 `write-flow.md` 为 partial，ClawScan verdict 为 benign |
+| 写作技能 Pro | 2.2.3 | 2.2.3 发布包，已通过本地最终验收 | **SkillPay v18 当前版本，2026-12-02 已发布**；后台版本历史截图回读，更新说明与 v2.2.3 一致 |
+| OpenCoder Lite（渠道变体） | 2.2.3 | 2.2.3 净化包、自测 PDF 与两张 16:9 媒体已验收 | 原 v1.0.0 因站外平台与付费引导审核退回；**2026-12-02 净化版已提交审核，结果待回读** |
+| 按次客户端 | 2.2.2 | 2.2.2 候选包，27 个 Node 用例与跨语言 E2E 通过；未提审 | 2.1.1 已于 2026-11-27 提交审核；线上版本待后台核实，本地历史记录为 2.1.0 |
+| 按次服务镜像 | 0.2.2 | 55 个 Python 测试、镜像内检查器与 HTTP smoke test 通过 | **2026-12-02 已推送并部署**；registry digest `sha256:70dd6cc1f6ffc3c325354e40c62ddc3206f945ed8077423a62d5d0141ee812aa`，容器镜像 ID `sha256:46d0ea10600a2153ae269a8ecb0324940693657680a1da71b481614675a63385`；健康、公网 402 与同请求号幂等回读通过，真实支付未验证 |
 
-新版本均未上传、未提审。2.2.1 不覆盖写作技能 2.2.0 包，按次 2.2.0 不覆盖已提审的 2.1.1 包。
+Lite 2.2.3 已发布 ClawHub，Pro 2.2.3 已发布 SkillPay v18；OpenCoder 净化版已提交审核，按次客户端 2.2.2 未提审；服务 0.2.2 已推送并部署。OpenCoder 原 v1.0.0 已退回，新版审核结果、2.1.1 的审核结果与当前线上按次客户端版本必须后台回读，不从本地记录推断。
 
 ## 三、渠道矩阵
 
 | 渠道 | 上架产品 | 发布来源 | 价格 | 当前动作 |
 |---|---|---|---|---|
-| 支付宝 SkillPay | 专业版 | `dist/skillpay/hekouwang-writer-skill-2.2.1-paid.zip` | ¥9.9 / 30 天，0 试用，不自动续费 | 后台先核实线上版本，再上传 2.2.1 并重贴商品名与描述 |
-| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | 已确认线上 2.2.0 clean；发布 2.2.1 时设置 categories/topics 并回读 |
-| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.0/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 先部署服务 0.2.0，再提审客户端 2.2.0，最后确认线上结果 |
+| 支付宝 SkillPay | 专业版 | `dist/skillpay/hekouwang-writer-skill-2.2.3-paid.zip` | ¥9.9 / 30 天，0 试用，不自动续费 | **2.2.3 已发布，当前在售 v18**；2026-12-02 后台版本历史已回读 |
+| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | 2.2.3 已发布，latest、clean、28 文件与真实安装已回读；categories 后台展示待人工核对 |
+| OpenCoder | 免费版（净化渠道变体） | `dist/opencoder/hekouwang-writer-lite-skill-2.2.3-opencoder.zip` 与 `dist/opencoder/opencoder.md` | 免费，MIT-0 | **2026-12-02 已提交审核**；等待结果回读，不重复提交、不写成已上架 |
+| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.2/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 服务 0.2.2 已部署；继续完成组合检查、并发、故障恢复、沙箱与真实支付验收，再提审客户端 2.2.2 |
 | GitHub / GitHub Pages | 免费版与产品页 | 主仓 `main`，Pages 源 = `docs/` | 免费 | 对外推送后回读；按次新能力文案须在服务部署后公开 |
 
 专业版不在 ClawHub。免费版不在支付宝。SkillHub 上的按次客户端不是专业版 11 脚本包。
@@ -54,13 +56,14 @@
 1. **先核实状态**：区分源码、已打包、审核中、线上版本；平台状态不明时先回读后台。
 2. **升级写作技能**：跑 `bump_version.py <version>` 与 `--check`；标准布局检查 4 个版本点，不手改。
 3. **文案先行**：Pro 能力变化先改 `listing-skillpay.md`，再把同一段成稿逐字嵌入 `dist/skillpay/skillpay.md` 的「商品描述（上传 ZIP 后重贴）」区，最后改平台商品描述。上传 ZIP 会重置描述，必须从当版 `skillpay.md` 重新粘贴，不能只留 listing 指针。
-4. **构建新包**：Lite 跑 `build_lite_package.py`；Pro 用 `--out` 指向 `dist/skillpay/`。不覆盖已发布包，已存在输出只有确认未发布后才用 `--force`。
+4. **构建新包**：Lite 跑 `build_lite_package.py`；OpenCoder 跑 `build_opencoder_package.py`；Pro 用 `--out` 指向 `dist/skillpay/`。不覆盖已发布包，已存在输出只有确认未发布后才用 `--force`。
 5. **最终验收**：跑 `python3 tools/release_check.py --check`，必须全部 PASS；按次另跑服务端 `unittest`、客户端 `node --test`、跨语言集成和镜像 smoke test。再跑 `python3 tools/docs_check.py`，检查无 JS 回退、链接、复制目标、分享元数据、升级路径和可访问性约束。
 6. **Pages 发布门禁**：SkillPay 可下载包、按次线上服务与官网能力描述必须一致。若线上仍是旧包或未部署新服务，只发布仓库代码，不公开对应官网文案；先完成平台对齐再推 Pages。
-7. **按次发布顺序**：先部署服务 0.2.0 并验证组合检查、故障语义和沙箱支付，再提审客户端 2.2.0，最后公开对应官网文案。
+7. **按次发布顺序**：服务 0.2.2 已部署；继续验证组合检查、并发幂等、故障恢复、沙箱支付与真实支付，再提审客户端 2.2.2，最后公开对应官网文案。
 8. **免费版 / Pages**：改主仓后推送 `origin/main`；ClawHub 发布必须设置 categories/topics，不使用已废止的 `public/` worktree / `product` 分支。
 9. **不覆盖已发布包**：任何包内容变化都升对应版本线。
 10. **回读再记账**：上传、提审或部署后回读线上版本、扫描状态、商品描述和实际检查结果，再更新本文件。
+11. **OpenCoder 内容门禁**：只能上传 `dist/opencoder/` 净化 Lite 包；ZIP 内不得出现 ClawHub、SkillHub、SkillPay 等站外分发，也不得出现付费订阅、安装付费版或其他购买引导。商品简介同样只写本包 4 检查器、8 参考的实际能力。
 
 ## 六、当前工作区备注
 

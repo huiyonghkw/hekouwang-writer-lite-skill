@@ -183,14 +183,16 @@ def check_json_ld(parser):
     return problems
 
 
-def check_javascript(parser):
+def check_javascript(pages):
     if not shutil.which("node"):
-        return ["未安装 Node.js，无法检查首页脚本语法"]
-    script = "\n".join(parser.inline_scripts)
-    result = subprocess.run(["node", "--check"], input=script, capture_output=True, text=True)
-    if result.returncode != 0:
-        return ["首页脚本语法错误：" + result.stderr.strip()[:300]]
-    return []
+        return ["未安装 Node.js，无法检查页面脚本语法"]
+    problems = []
+    for path, parser in pages.items():
+        script = "\n".join(parser.inline_scripts)
+        result = subprocess.run(["node", "--check"], input=script, capture_output=True, text=True)
+        if result.returncode != 0:
+            problems.append(f"{path.relative_to(DOCS)} 脚本语法错误：" + result.stderr.strip()[:300])
+    return problems
 
 
 def check_demo_evidence():
@@ -216,8 +218,9 @@ def check_demo_evidence():
         if actual != expected["outputs"].get(name):
             problems.append(f"{name} 实证输出与示例输入不一致")
     outputs = expected["outputs"]
-    if not outputs["check_fidelity"]["errors"]:
-        problems.append("实证没有数字错误")
+    errors = outputs["check_fidelity"]["errors"]
+    if len(errors) != 1 or "3866.67×12 = 46400.04" not in errors[0] or "乘法不符：67×12" in errors[0]:
+        problems.append("数字实证必须检出完整小数乘法 3866.67×12，且不得截成 67×12")
     if not (outputs["sentence_load"]["over"] or outputs["sentence_load"]["warn_items"]):
         problems.append("实证没有长句")
     if not outputs["sawdust_scan"]["over"]:
@@ -227,19 +230,39 @@ def check_demo_evidence():
     return problems
 
 
+def check_privacy(pages):
+    forbidden = ("王女士", "恩阳区", "0827-3369682", "0827-3369685", "2026 年 12 月满", "2026年12月满")
+    problems = []
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        for value in forbidden:
+            if value in text:
+                problems.append(f"{path.relative_to(DOCS)} 含待移除的个人识别信息：{value}")
+    return problems
+
+
+def check_example_fidelity(pages):
+    forbidden = ("接口联调已完成", "异常重试仍待验证", "会议邀请（示例", "会上签到（示例", "甲拍板", "乙认领")
+    problems = []
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        for value in forbidden:
+            if value in text:
+                problems.append(f"{path.relative_to(DOCS)} 含原材料不支持的示例事实：{value}")
+    return problems
+
+
 def main():
-    pages = {INDEX: parse_page(INDEX)}
-    compatibility = DOCS / "compatibility.html"
-    pages[compatibility] = parse_page(compatibility)
-    family_case = DOCS / "cases" / "family-pension-case.html"
-    pages[family_case] = parse_page(family_case)
+    pages = {path: parse_page(path) for path in sorted(DOCS.rglob("*.html"))}
     html = INDEX.read_text(encoding="utf-8")
     checks = (
         ("结构与本地资源", check_structure(pages)),
         ("无 JS、对比度与关键内容", check_content(html)),
         ("案例页视觉对齐", check_case_style()),
         ("JSON-LD", check_json_ld(pages[INDEX])),
-        ("JavaScript 语法", check_javascript(pages[INDEX])),
+        ("全部页面 JavaScript 语法", check_javascript(pages)),
+        ("公开案例隐私", check_privacy(pages)),
+        ("示例事实边界", check_example_fidelity(pages)),
         ("真实脚本实证", check_demo_evidence()),
     )
     failed = 0
