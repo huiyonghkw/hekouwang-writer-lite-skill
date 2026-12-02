@@ -33,7 +33,7 @@ def main():
     if not (outputs["sentence_load"]["over"] or outputs["sentence_load"]["warn_items"]):
         raise ValueError("示例未检出长句")
     if not outputs["sawdust_scan"]["over"]:
-        raise ValueError("示例未检出锯末词密度告警")
+        raise ValueError("示例未检出空话与套话密度告警")
     if not outputs["doc_lint"]["pending_markers"]:
         raise ValueError("示例未检出待核实标记")
     evidence = {

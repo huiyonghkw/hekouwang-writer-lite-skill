@@ -76,7 +76,7 @@ python3 -m http.server 8788 --directory docs
 ## 禁止清单（Do NOT）
 
 - 不要引入第三方依赖（因为卖点是零依赖、装上即跑）。
-- 不要把 SkillHub 按次体检当成专业版 11 脚本包，也不要把专业版发到 ClawHub；OpenCoder 只发净化 Lite，包内不得含站外分发、购买或升版引导；四个渠道见 [`RELEASE.md`](RELEASE.md)。
+- 不要把 SkillHub 按次体检当成专业版 11 脚本包，也不要把专业版发到 ClawHub；OpenCoder 只发净化 Lite，包内不得含站外分发、购买或升级到专业版引导；四个渠道见 [`RELEASE.md`](RELEASE.md)。
 - 不要让脚本改写用户文档（因为修订铁律要求改动可列出、可回退，脚本只报告）。
 - 不要在 `.learnings/`、`examples/` 写入真实姓名、证件号、令牌（因为安装包会分发到用户手上）。
 - 不要改动四个文档检查器 `--json` 输出的已有字段名和含义，也不要去掉 stdin 输入（因为 dianping-review-skill 的 `writer_bridge.py` 在运行时依赖它们）。只许加字段；非改不可时升主版本，并同步改 dianping。

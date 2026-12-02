@@ -228,7 +228,7 @@ def check_demo_evidence():
     if not (outputs["sentence_load"]["over"] or outputs["sentence_load"]["warn_items"]):
         problems.append("实证没有长句")
     if not outputs["sawdust_scan"]["over"]:
-        problems.append("实证没有锯末词密度告警")
+        problems.append("实证没有空话与套话密度告警")
     if not outputs["doc_lint"]["pending_markers"]:
         problems.append("实证没有待核实标记")
     return problems

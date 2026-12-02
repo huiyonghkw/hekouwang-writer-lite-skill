@@ -143,7 +143,7 @@ def check_counts():
     n_packs = len(pack_files())
     n_refs = ref_count()
     if {path.name for path in pack_files()} != EXPECTED_PACKS:
-        problems.append("场景包名单与 EXPECTED_PACKS 不一致")
+        problems.append("场景模板包名单与 EXPECTED_PACKS 不一致")
     if n_packs != 8:
         problems.append(f"pack-*.md = {n_packs}（应为 8）")
     if n_refs != 21:
@@ -166,7 +166,7 @@ def check_counts():
         problems.append("残留：" + ", ".join(hits[:20]))
     if problems:
         return False, "；".join(problems)
-    return True, "8 套场景包 / 21 参考，当前口径区无旧数量词"
+    return True, "8 套场景模板包 / 21 参考，当前口径区无旧数量词"
 
 
 def check_listing():
@@ -179,13 +179,13 @@ def check_listing():
     if chars > 500:
         problems.append(f"平台计 {chars}/500 超限")
     n_packs, n_refs = len(pack_files()), ref_count()
-    if f"{n_packs} 套场景包" not in desc:
-        problems.append(f"缺「{n_packs} 套场景包」")
+    if f"{n_packs} 套场景模板包" not in desc:
+        problems.append(f"缺「{n_packs} 套场景模板包」")
     if f"{n_refs} 个参考文件" not in desc:
         problems.append(f"缺「{n_refs} 个参考文件」")
     for name in ("办事指南", "项目报告", "长文写作", "调研报告", "执行计划", "技术文档", "PRD 规格书", "会议纪要"):
         if name not in desc:
-            problems.append(f"缺场景包名「{name}」")
+            problems.append(f"缺场景模板包名「{name}」")
     version_log = ROOT / "dist" / "skillpay" / "skillpay.md"
     if not version_log.is_file():
         problems.append("dist/skillpay/skillpay.md 缺失，无法确认平台描述已同步")
@@ -357,13 +357,13 @@ def validate_package(path, edition, extract_dir):
                 problems.append("Pro 付费扩展章节位置倒置")
             for pack in EXPECTED_PACKS:
                 if f"{arc_root}/references/{pack}" not in names:
-                    problems.append(f"Pro 缺场景包: {pack}")
+                    problems.append(f"Pro 缺场景模板包: {pack}")
         else:
-            boundary = "本包不附场景包" if is_opencoder else "免费版不附场景包"
+            boundary = "本包不附场景模板包" if is_opencoder else "免费版不附场景模板包"
             if boundary not in skill:
-                problems.append(f"{edition} 未明确场景包边界")
+                problems.append(f"{edition} 未明确场景模板包边界")
             if any(name.startswith(f"{arc_root}/references/pack-") for name in names):
-                problems.append(f"{edition} 包误含 Pro 场景包")
+                problems.append(f"{edition} 包误含 Pro 场景模板包")
             if is_opencoder:
                 for name in names:
                     if not name.endswith((".md", ".json", ".py")):

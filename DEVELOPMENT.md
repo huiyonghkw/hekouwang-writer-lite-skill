@@ -12,7 +12,7 @@
 | 专业版 `hekouwang-writer-skill` | 根目录 + `edition/` | Proprietary | 11 / 21 |
 | 按次体检 `hekouwang-writer-check-paid` | `services/skillhub-402/client/` | Proprietary | 独立远端服务与版本线 |
 
-免费版管表达（结构、句子、去 AI 味）。专业版增加证据纪律、数字对账、出处卡、修订对账、文体规范、长文写作与八套场景包。
+免费版管表达（结构、句子、去 AI 味）。专业版增加证据纪律、数字对账、出处卡、修订对账、文体规范、长文写作与八套场景模板包。
 
 ## 目录
 
@@ -71,7 +71,7 @@ python3 -m http.server 8788 --directory docs
 ## 构建边界
 
 - `build_lite_package.py` 按白名单打包根 `README.md`、`SKILL.md`、许可、变更记录、`_meta.json` 清单和示例。
-- `build_opencoder_package.py` 复用同一 Lite 白名单，在 ZIP 内容层替换站外分发、购买和升版引导，输出自包含的 OpenCoder 净化包；主仓源码和其他渠道包不变。
+- `build_opencoder_package.py` 复用同一 Lite 白名单，在 ZIP 内容层替换站外分发、购买和升级到专业版引导，输出自包含的 OpenCoder 净化包；主仓源码和其他渠道包不变。
 - `build_paid_package.py` 先拷 Lite 底座，再叠加 `edition/`，替换名称、描述、README 与许可，删除 `lite-only` 段落。
 - `.clawhubignore` 排除维护文档、产品页、货架物料、作者工具、`edition/`、`roadmap/`、`services/` 和 `dist/`。
 - `tools/release_check.py` 动态读取当前版本，重新构建 Lite、OpenCoder、Pro 三个写作渠道包，在解压目录运行自检，检查最终包链接、OpenCoder 禁用词与渠道副本内容哈希。

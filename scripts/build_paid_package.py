@@ -47,8 +47,8 @@ PAID_BANNED_PHRASES = (
     "见第八节",
     "复杂（付费）",
     "装付费版复杂档",
-    "免费版不附场景包",
-    "按下方「升版」处理",
+    "免费版不附场景模板包",
+    "按下方「升级到专业版」处理",
     "七之二",
     "SKILL.md 1.2 节",
     "AGENTS 一票否决",
@@ -79,7 +79,7 @@ def _count_files(dir_path, suffix, prefix=None):
 
 
 def count_package_assets(dest):
-    """从构建产物实际统计（脚本数, 参考数, 场景包数）。"""
+    """从构建产物实际统计（脚本数, 参考数, 场景模板包数）。"""
     refs = os.path.join(dest, "references")
     return (
         _count_files(os.path.join(dest, "scripts"), ".py"),
@@ -89,7 +89,7 @@ def count_package_assets(dest):
 
 
 def expected_assets():
-    """从构建输入统计预期（脚本数, 参考数, 场景包数）：免费清单 + edition 增量。"""
+    """从构建输入统计预期（脚本数, 参考数, 场景模板包数）：免费清单 + edition 增量。"""
     meta = read_public_meta()
     refs = os.path.join(EDITION, "references")
     return (
@@ -238,7 +238,7 @@ def add_edition_note(dest, version, added):
         f"# 专业版说明（v{version}）",
         "",
         f"本包是 {version} 专业版，包含完整 SKILL.md、{n_scripts} 个脚本、"
-        f"{n_refs} 个参考文件（其中 {n_packs} 份是场景包）。",
+        f"{n_refs} 个参考文件（其中 {n_packs} 份是场景模板包）。",
         "免费版是另一个名字 hekouwang-writer-lite-skill，两者不要同时安装。",
         "",
         "## 增量文件",
@@ -475,11 +475,11 @@ def print_upload_checklist(dest, version):
     n_scripts, n_refs, n_packs = count_package_assets(dest)
     exp_scripts, exp_refs, exp_packs = expected_assets()
     drill = os.path.exists(os.path.join(dest, "examples", "gov-service-drill.md"))
-    print(f"  4. 包内核对：脚本 {n_scripts} 个；参考 {n_refs} 个（场景包 {n_packs} 套）；许可 Proprietary")
+    print(f"  4. 包内核对：脚本 {n_scripts} 个；参考 {n_refs} 个（场景模板包 {n_packs} 套）；许可 Proprietary")
     print(f"  5. 示例文件 {len(meta.get('examples', []))} 个；办事假账练习卷 {'在' if drill else '缺'}")
     if (n_scripts, n_refs, n_packs) != (exp_scripts, exp_refs, exp_packs) or not drill:
         print(f"  ⚠ 包内数量与 {version} 预期不一致：应为 {exp_scripts} 个脚本、"
-              f"{exp_refs} 个参考、{exp_packs} 套场景包、练习卷在")
+              f"{exp_refs} 个参考、{exp_packs} 套场景模板包、练习卷在")
     if display and slug and display == slug:
         print("  ⚠ displayName 与 name 相同，平台无法区分两者，请检查 _meta.json")
 
@@ -499,7 +499,7 @@ def selftest():
     ]
     exp_scripts, exp_refs, exp_packs = expected_assets()
     checks.append((
-        f"计数推导：{exp_scripts} 脚本 / {exp_refs} 参考 / {exp_packs} 场景包",
+        f"计数推导：{exp_scripts} 脚本 / {exp_refs} 参考 / {exp_packs} 场景模板包",
         exp_scripts > 0 and exp_refs > 0 and exp_packs > 0,
     ))
     paid_meta = {}
