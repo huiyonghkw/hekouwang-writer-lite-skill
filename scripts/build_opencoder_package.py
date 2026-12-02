@@ -17,7 +17,8 @@ from build_lite_package import ARC_ROOT, ROOT, current_version, public_files
 
 OPENCODER_BANNED_PHRASES = (
     "ClawHub", "clawhub", "SkillHub", "SkillPay", "腾讯 Skill", "支付宝",
-    "付费版", "专业版", "付费订阅", "装付费", "购买付费",
+    "付费版", "专业版", "付费包", "付费练习卷", "付费订阅", "装付费", "购买付费",
+    "edition/examples", "edition/",
     "hekouwang-writer-skill", "huiyonghkw.github.io",
     "github.com/huiyonghkw/hekouwang-writer-lite-skill",
 )
@@ -105,10 +106,6 @@ def skill_content():
             "| 复杂（付费） | 表内数字 / 多来源冲突 / 重大决策 | — | 见下方「升版」；装付费版复杂档 |",
             "| 复杂 | 表内数字 / 多来源冲突 / 重大决策 | 按常规流程检查 | 无法可靠处理时说明限制，不硬凑结论 |",
         ),
-        (
-            "免费版不附场景包。迁移计划、表内数字、多来源、长文等任务按下方「升版」处理；普通文档仍走 WRITE 五步与四个检查器。",
-            "本包不附场景包。迁移计划、表内数字、多来源、长文等任务仍须遵守出处、模态和修订铁律；无法可靠处理的部分明确标注限制。普通文档走 WRITE 五步与四个检查器。",
-        ),
         ("## 七、边界与付费版", "## 七、边界"),
     )
     for old, new in replacements:
@@ -126,8 +123,16 @@ def skill_content():
         text,
         flags=re.DOTALL,
     )
-    if count != 3:
-        raise ValueError(f"SKILL.md 的 Lite 专属段落数量为 {count}，预期 3")
+    if count != 4:
+        raise ValueError(f"SKILL.md 的 Lite 专属段落数量为 {count}，预期 4")
+    marker = "判不准按常规；动了结构却说随便改 → 升档。\n"
+    insert = (
+        "\n本包不附场景包。迁移计划、表内数字、多来源、长文等任务仍须遵守出处、模态和修订铁律；"
+        "无法可靠处理的部分明确标注限制。普通文档走 WRITE 五步与四个检查器。\n"
+    )
+    if text.count(marker) != 1:
+        raise ValueError("SKILL.md 找不到唯一的升档句，无法写入 OpenCoder 场景包边界")
+    text = text.replace(marker, marker + insert, 1)
     return text
 
 
@@ -166,12 +171,6 @@ def transformed_text(rel, text):
                 "> **边界**：完整「从研究包写正文」能力与 `article-writing` 等参考在**付费版**。免费包本文仅作**流程示意**（核心判断、数字标签、盲读），不要求也不提供付费脚本／付费参考。",
                 "> **边界**：本文仅作**流程示意**（核心判断、数字标签、盲读）。研究材料须先核实来源；本例不替代事实研究，也不附研究写作专用参考。",
             ),
-        ),
-        "examples/README.md": (
-            ("流程示意；完整写正文见付费版", "流程示意；先核实研究材料"),
-            ("| 脱敏调研报告（`research-report-sample-redacted.md`） | 多来源材料→七节骨架 + 证据对账表 | 文档写作 | 流程演示；付费示例，源在 `edition/examples/`，随付费包分发 |\n", ""),
-            ("| PRD / 规格书（`prd-spec-sample.md`） | 必答问题→可判定验收口径 | 文档写作 | 流程演示；付费示例，源在 `edition/examples/`，随付费包分发 |\n", ""),
-            ("| 会议纪要可信层（`meeting-notes-trust.md`） | 行动项 + 证据与模态标注 | 文档写作 | 流程演示；付费示例，源在 `edition/examples/`，随付费包分发 |\n", ""),
         ),
     }
     for old, new in replacements.get(rel, ()):

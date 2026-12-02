@@ -20,22 +20,22 @@
 
 | 产物 | 本地源码 | 本地新包 | 审核 / 线上状态 |
 |---|---|---|---|
-| 写作技能 Lite | 2.2.4 | 2.2.4 发布包，已通过本地最终验收 | ClawHub latest **2.2.4**，moderation **clean**，28 个文件；categories Creative + Productivity，topics 4 个已回读；SkillSpector partial（4 条同一引用不完整），ClawScan verdict benign（medium confidence） |
-| 写作技能 Pro | 2.2.4 | 2.2.4 发布包，已通过本地最终验收 | **SkillPay v19 当前版本，2026-12-02 已发布**；后台版本历史显示 v2.2.4 为当前版本，售价 ¥9.9/月 |
-| OpenCoder Lite（渠道变体） | 2.2.4 | 2.2.4 净化包、自测 PDF 与两张 16:9 媒体已验收 | 2.2.3 净化版已提交审核，结果待回读；2.2.4 待提交 |
-| 按次客户端 | 2.2.2 | 2.2.2 候选包，27 个 Node 用例与跨语言 E2E 通过；未提审 | 2.1.1 已于 2026-11-27 提交审核；线上版本待后台核实，本地历史记录为 2.1.0 |
+| 写作技能 Lite | 2.2.5 | 2.2.5 发布包，已通过本地最终验收 | ClawHub latest **2.2.4**，moderation **clean**，28 个文件；categories Creative + Productivity，topics 4 个已回读；SkillSpector partial（4 条同一引用不完整），ClawScan verdict benign（medium confidence）；**2.2.5 待发布** |
+| 写作技能 Pro | 2.2.5 | 2.2.5 发布包，已通过本地最终验收 | **SkillPay v19 当前版本仍为 2.2.4**；后台版本历史显示 v2.2.4 为当前版本，售价 ¥9.9/月；**2.2.5 待上传** |
+| OpenCoder Lite（渠道变体） | 2.2.5 | 2.2.5 净化包已本地验收 | 2.2.3 净化版已提交审核，结果待回读；**2.2.5 待提交**（跳过未提交的 2.2.4 候选） |
+| 按次客户端 | 2.2.3 | 2.2.3 候选包，27 个 Node 用例与跨语言 E2E 通过；未提审 | 2.1.1 已于 2026-11-27 提交审核；线上版本待后台核实，本地历史记录为 2.1.0 |
 | 按次服务镜像 | 0.2.3 | 55 个 Python 测试、镜像内检查器与 HTTP smoke test 通过 | **2026-12-02 已推送并部署**；registry digest `sha256:b5945c601e1043da566c8ed1821ad5b6a80e8f2f96e535ee8a6faf57a4d25333`，容器镜像 ID `sha256:7455fdf471d49154c1b11341f2f3cf87d53ac6b492f38c1f9cacf2a2814d7091`；容器 healthy、healthz/readyz 正常、公网 402 回读通过，两处检查器修复已在容器内验证，真实支付未验证 |
 
-Lite 2.2.4 已发布 ClawHub，页面 Clean、latest 2.2.4；Pro 2.2.4 已发布 SkillPay v19，后台版本历史显示当前版本；OpenCoder 2.2.3 净化版审核结果待回读，2.2.4 待提交；按次客户端 2.2.2 未提审，服务 0.2.3 已推送并部署。OpenCoder 原 v1.0.0 已退回，新版审核结果、2.1.1 的审核结果与当前线上按次客户端版本必须后台回读，不从本地记录推断。
+本地写作技能已到 2.2.5；线上仍是 Lite/Pro 2.2.4。OpenCoder 2.2.3 净化版审核结果待回读，2.2.5 待提交；按次客户端 2.2.3 未提审，服务 0.2.3 已推送并部署。OpenCoder 原 v1.0.0 已退回，新版审核结果、2.1.1 的审核结果与当前线上按次客户端版本必须后台回读，不从本地记录推断。
 
 ## 三、渠道矩阵
 
 | 渠道 | 上架产品 | 发布来源 | 价格 | 当前动作 |
 |---|---|---|---|---|
-| 支付宝 SkillPay | 专业版 | `dist/skillpay/hekouwang-writer-skill-2.2.4-paid.zip` | ¥9.9 / 30 天，0 试用，不自动续费 | **2.2.4 已发布，当前在售 v19**；2026-12-02 后台版本历史已回读 |
-| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | **2.2.4 已发布**；latest 2.2.4、Clean、28 文件、categories 与 topics 已回读；SkillSpector partial / ClawScan benign |
-| OpenCoder | 免费版（净化渠道变体） | `dist/opencoder/hekouwang-writer-lite-skill-2.2.4-opencoder.zip` 与 `dist/opencoder/opencoder.md` | 免费，MIT-0 | 2.2.3 已提交审核，结果待回读；**2.2.4 候选包待提交** |
-| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.2/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 服务 0.2.3 已部署；继续完成沙箱与真实支付验收，再提审客户端 2.2.2 |
+| 支付宝 SkillPay | 专业版 | `dist/skillpay/hekouwang-writer-skill-2.2.5-paid.zip` | ¥9.9 / 30 天，0 试用，不自动续费 | **线上仍为 2.2.4 / v19**；本地 2.2.5 待上传 |
+| ClawHub | 免费版 | 主仓 Lite 树；zip 只作存档 | 免费，MIT-0 | **线上 latest 2.2.4**；本地 2.2.5 待发布 |
+| OpenCoder | 免费版（净化渠道变体） | `dist/opencoder/hekouwang-writer-lite-skill-2.2.5-opencoder.zip` 与 `dist/opencoder/opencoder.md` | 免费，MIT-0 | 2.2.3 已提交审核，结果待回读；**2.2.5 候选包待提交** |
+| 腾讯 SkillHub | 按次体检 | `services/skillhub-402/dist/2.2.3/` 与 `dist/skillhub/` 发布副本 | ¥1 / 次 | 服务 0.2.3 已部署；继续完成沙箱与真实支付验收，再提审客户端 2.2.3 |
 | GitHub / GitHub Pages | 免费版与产品页 | 主仓 `main`，Pages 源 = `docs/` | 免费 | 对外推送后回读；按次新能力文案须在服务部署后公开 |
 
 专业版不在 ClawHub。免费版不在支付宝。SkillHub 上的按次客户端不是专业版 11 脚本包。
@@ -59,7 +59,7 @@ Lite 2.2.4 已发布 ClawHub，页面 Clean、latest 2.2.4；Pro 2.2.4 已发布
 4. **构建新包**：Lite 跑 `build_lite_package.py`；OpenCoder 跑 `build_opencoder_package.py`；Pro 用 `--out` 指向 `dist/skillpay/`。不覆盖已发布包，已存在输出只有确认未发布后才用 `--force`。
 5. **最终验收**：跑 `python3 tools/release_check.py --check`，必须全部 PASS；按次另跑服务端 `unittest`、客户端 `node --test`、跨语言集成和镜像 smoke test。再跑 `python3 tools/docs_check.py`，检查无 JS 回退、链接、复制目标、分享元数据、升级路径和可访问性约束。
 6. **Pages 发布门禁**：SkillPay 可下载包、按次线上服务与官网能力描述必须一致。若线上仍是旧包或未部署新服务，只发布仓库代码，不公开对应官网文案；先完成平台对齐再推 Pages。
-7. **按次发布顺序**：服务 0.2.3 已部署；继续验证沙箱支付与真实支付，再提审客户端 2.2.2，最后公开对应官网文案。
+7. **按次发布顺序**：服务 0.2.3 已部署；继续验证沙箱支付与真实支付，再提审客户端 2.2.3，最后公开对应官网文案。
 8. **免费版 / Pages**：改主仓后推送 `origin/main`；ClawHub 发布必须设置 categories/topics，不使用已废止的 `public/` worktree / `product` 分支。
 9. **不覆盖已发布包**：任何包内容变化都升对应版本线。
 10. **回读再记账**：上传、提审或部署后回读线上版本、扫描状态、商品描述和实际检查结果，再更新本文件。

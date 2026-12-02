@@ -257,14 +257,40 @@ def check_example_fidelity(pages):
 
 
 def check_capability_labels(pages):
-    """官网出现付费脚本名时，页面必须有专业版或付费版标注。"""
+    """官网出现付费脚本名时，邻近上下文须有专业版或付费版标注。"""
     problems = []
+    window = 120
     for path in pages:
         text = path.read_text(encoding="utf-8")
-        hits = [name for name in PAID_SCRIPTS if name in text]
-        if hits and "专业版" not in text and "付费版" not in text:
-            problems.append(
-                f"{path.relative_to(DOCS)} 含付费脚本 {', '.join(hits)}，但无专业版/付费版标注")
+        for name in PAID_SCRIPTS:
+            start = 0
+            while True:
+                index = text.find(name, start)
+                if index < 0:
+                    break
+                left = max(0, index - window)
+                right = min(len(text), index + len(name) + window)
+                snippet = text[left:right]
+                if "专业版" not in snippet and "付费版" not in snippet:
+                    problems.append(
+                        f"{path.relative_to(DOCS)} 的 {name} 邻近 {window} 字内无专业版/付费版标注")
+                start = index + len(name)
+    return problems
+
+
+def check_no_version_numbers(pages):
+    """产品页不展示版本号（AGENTS 铁律）；版本状态只写在 RELEASE.md。"""
+    problems = []
+    semver = re.compile(r"\b\d+\.\d+\.\d+\b")
+    skillpay_ver = re.compile(r"当前\s*v\d+", re.IGNORECASE)
+    for path in pages:
+        text = path.read_text(encoding="utf-8")
+        # 跳过 CSS/内联样式里的小数，只扫可见文案区块会过度复杂；
+        # 当前约定：HTML 全文禁止语义化版本与 SkillPay「当前 vN」。
+        for match in semver.finditer(text):
+            problems.append(f"{path.relative_to(DOCS)} 含版本号 {match.group(0)}")
+        for match in skillpay_ver.finditer(text):
+            problems.append(f"{path.relative_to(DOCS)} 含平台版本串 {match.group(0)}")
     return problems
 
 
@@ -280,6 +306,7 @@ def main():
         ("公开案例隐私", check_privacy(pages)),
         ("示例事实边界", check_example_fidelity(pages)),
         ("能力边界标注", check_capability_labels(pages)),
+        ("产品页无版本号", check_no_version_numbers(pages)),
         ("真实脚本实证", check_demo_evidence()),
     )
     failed = 0

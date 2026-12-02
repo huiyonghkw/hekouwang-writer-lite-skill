@@ -47,6 +47,8 @@ PAID_BANNED_PHRASES = (
     "见第八节",
     "复杂（付费）",
     "装付费版复杂档",
+    "免费版不附场景包",
+    "按下方「升版」处理",
     "七之二",
     "SKILL.md 1.2 节",
     "AGENTS 一票否决",
@@ -54,6 +56,7 @@ PAID_BANNED_PHRASES = (
     "订阅版",
     "公开的 `references/article-writing.md`",
     "公开仓库 `examples/",
+    "edition/examples/",
 )
 
 
