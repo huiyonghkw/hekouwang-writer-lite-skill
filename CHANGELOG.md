@@ -9,7 +9,7 @@
 ## v2.2.6（2026-12-03）
 
 - **覆盖透明度（专业版）**：`check_fidelity.py` / `scope_lint.py` 的 JSON 与人读输出新增 `coverage`（检查数、跳过、无法判断、须人工核实）；未命中不再表述为全文无误。已有 `path` / `errors` 字段保持兼容。
-- **批量体检分层**：`deep_check.py` 区分正确性层与表达层，报告注明 hard 数 ≠ 业务风险；新增 `correctness` / `expression` / `priority_note` 字段。
+- **批量体检分层与覆盖汇总**：`deep_check.py` 区分正确性层与表达层，报告注明 hard 数 ≠ 业务风险；新增 `correctness` / `expression` / `priority_note` 字段；汇总数字与范围检查的 `coverage`，人读报告改称「未命中文件」，不再把未覆盖稿写成零问题。
 - **修订门禁口径**：`change_list.py` 明确 advisory（默认只报告）与 `--strict-numbers` 门禁两种用法，默认退出码不变。
 - **能力边界**：数字台账、出处卡草稿、范围检查与相关文档对齐「抽取辅助 / 待补草稿 / 局部规则」，避免夸大成自动核验或全文事实核查。
 - **自测沉淀**：办事练习卷合成假账写入 `--selftest` 正反例；练习卷注明整卷围栏不检查。
