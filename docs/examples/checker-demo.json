@@ -12,7 +12,19 @@
       "path": "docs/examples/checker-demo.md",
       "errors": [
         "L5 乘法不符：3866.67×12 = 46400.04，文中写 39750"
-      ]
+      ],
+      "coverage": {
+        "checked": 1,
+        "skipped": [],
+        "unverifiable": [],
+        "needs_human": [
+          {
+            "reason": "算术过关不等于口径、政策或来源正确；关键数字仍须人工核实",
+            "where": "docs/examples/checker-demo.md"
+          }
+        ],
+        "note": "只检查表格合计、乘法与加法链；代码围栏内示例不检查；不验证事实、政策与口径。未命中不等于全文无误。"
+      }
     },
     "sentence_load": {
       "path": "docs/examples/checker-demo.md",
