@@ -304,6 +304,42 @@ img,svg{display:block}
 .audit-report b{display:block;font:750 22px/1 var(--num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .audit-report span{display:block;margin-top:6px;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
 .audit-report .ok{color:var(--green)}
+.audit .prompt-stage{margin:0;padding:15px 18px 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:radial-gradient(ellipse 70% 130% at 4% 0%,rgba(56,163,154,.24),transparent 68%),linear-gradient(120deg,#c0ddd5,#e4eee7)}
+.audit .prompt-stage-head{margin-bottom:10px}
+.audit .prompt-viewport{height:54px}
+.audit .prompt-choice{grid-template-columns:18px 70px minmax(0,1fr) 30px;min-height:54px;padding:9px 12px;gap:9px}
+.audit .prompt-source{font-size:9px}
+.audit .prompt-text{font-size:12px}
+.audit .prompt-action{min-width:28px;min-height:28px}
+.audit .prompt-pagination{gap:5px;margin-top:9px}
+.audit .prompt-page{padding-top:8px;font-size:10px}
+.hero-results{min-height:430px;background:var(--surface)}
+.js .hero-results{opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.js .hero-results.is-visible{opacity:1;transform:none}
+.hero-result{min-height:430px}
+.hero-result.is-active{animation:riseIn .4s var(--ease) both}
+.mini-result{padding:20px 22px}
+.mini-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mini-result-head b{display:block;font-size:15px;line-height:1.5}
+.mini-result-head span{display:block;margin-top:4px;font-size:10.5px;line-height:1.5;color:var(--faint)}
+.mini-result-head .tag{margin-top:0}
+.mini-outline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mini-outline li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
+.mini-outline i{font:700 10px/1.6 var(--mono);color:var(--green);font-style:normal}
+.mini-outline b{color:var(--ink)}
+.mini-diff{display:grid;gap:10px}
+.mini-diff-row{padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:rgba(244,242,236,.45)}
+.mini-diff-row span{display:block;margin-bottom:6px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint)}
+.mini-diff-row p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.mini-diff-row.after{border-color:#c4ddd4;background:var(--soft)}
+.mini-diff-row.after span{color:var(--green)}
+.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini-metrics div{padding:14px 8px;border-right:1px solid var(--line);text-align:center}
+.mini-metrics div:last-child{border-right:0}
+.mini-metrics b{display:block;font:750 22px/1 var(--num);color:var(--green)}
+.mini-metrics span{display:block;margin-top:6px;font-size:10px;line-height:1.4;color:var(--faint)}
+.mini-note{margin:16px 0 0;font-size:11px;line-height:1.75;color:var(--faint)}
+.mini-link{display:inline-block;margin-top:14px;color:var(--green);font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* ============ 通用 section ============ */
 .section{padding:120px 0;border-top:1px solid rgba(20,20,19,.07);position:relative}
@@ -568,7 +604,7 @@ img,svg{display:block}
 .chip:hover{border-color:var(--line-2);color:var(--ink);transform:translateY(-1px)}
 .tool-note{margin:16px 0 0;font-size:10.5px;color:var(--faint)}
 
-/* ============ 开始使用 ============ */
+/* ============ 开始使用与首屏提示词 ============ */
 .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
 .install-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow-1),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .25s var(--ease),box-shadow .25s}
 .install-card--buy{background:linear-gradient(160deg,var(--soft),rgba(255,253,248,.9));border-color:#c4ddd4}
@@ -594,6 +630,33 @@ img,svg{display:block}
 .hosts span{padding:5px 8px;border-radius:5px;background:rgba(20,20,19,.045);font-size:10.5px;color:var(--muted)}
 .command-box p{font:650 12px/1.7 var(--mono);overflow-wrap:anywhere}
 .prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prompt-stage{position:relative;overflow:hidden;margin-top:6px;padding:24px 32px 18px;border:1px solid rgba(10,125,100,.16);border-radius:14px;background:radial-gradient(ellipse 70% 120% at 8% 0%,rgba(56,163,154,.30),transparent 66%),radial-gradient(ellipse 65% 120% at 96% 100%,rgba(157,206,184,.48),transparent 72%),linear-gradient(120deg,#a9d3ca,#dce9df)}
+.prompt-stage-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px;font:700 10px/1 var(--mono);letter-spacing:.12em;color:#386d5e}
+.prompt-count{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.prompt-viewport{height:82px;overflow:hidden}
+.prompt-track{height:100%;transition:transform .52s var(--ease)}
+.prompt-slide{height:100%;display:flex;align-items:center}
+.prompt-choice{appearance:none;width:100%;display:grid;grid-template-columns:20px 84px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:64px;padding:13px 18px;border:1px solid rgba(255,255,255,.72);border-radius:10px;background:rgba(255,255,255,.72);box-shadow:0 8px 24px -16px rgba(15,92,76,.55);backdrop-filter:blur(12px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+.prompt-choice:hover,.prompt-choice:focus-visible{border-color:rgba(10,125,100,.42);background:rgba(255,255,255,.94);box-shadow:0 10px 24px -16px rgba(15,92,76,.62)}
+.prompt-choice.is-copied{border-color:var(--green);background:rgba(232,244,240,.94)}
+.prompt-icon{width:19px;height:19px;fill:none;stroke:var(--green);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.prompt-source{font:700 10px/1.4 var(--mono);letter-spacing:.02em;color:var(--green);white-space:nowrap}
+.prompt-text{min-height:1.6em;font-size:14px;line-height:1.6;color:var(--ink)}
+.prompt-caret{display:inline-block;width:1.5px;height:1.05em;margin-left:3px;background:var(--green);vertical-align:-.16em;animation:promptCaret .8s steps(1) infinite}
+@keyframes promptCaret{0%,48%{opacity:1}49%,100%{opacity:0}}
+.prompt-action{display:grid;place-items:center;justify-self:end;min-width:32px;min-height:32px;color:var(--green);font:700 11px/1 var(--mono)}
+.prompt-arrow{font-size:18px}
+.prompt-copy-label{display:none;white-space:nowrap}
+.prompt-choice.is-copied .prompt-arrow,.prompt-choice.is-copy-failed .prompt-arrow{display:none}
+.prompt-choice.is-copied .prompt-copy-label,.prompt-choice.is-copy-failed .prompt-copy-label{display:inline}
+.prompt-choice.is-copy-failed .prompt-copy-label{font-size:10px}
+.prompt-pagination{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.prompt-page{border:0;border-top:1px solid rgba(15,92,76,.20);padding:10px 4px 0;background:transparent;color:#386d5e;font:650 11px/1.4 var(--num);cursor:pointer;transition:border-color .2s,color .2s}
+.prompt-page span{margin-right:6px;font:700 9px/1 var(--mono);opacity:.65}
+.prompt-page:hover,.prompt-page.is-active{border-top-color:var(--green);color:#0f5c4c}
+.prompt-page.is-active{font-weight:750}
+.prompt-stage-note{margin:14px 0 0;text-align:center;font-size:11px;line-height:1.5;color:#386d5e}
+.reduce .prompt-caret{display:none}
 .cli-details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .cli-details summary{cursor:pointer;font:700 12px/1.6 var(--mono);color:var(--muted)}
 .cli-details summary:hover{color:var(--green)}
@@ -722,6 +785,22 @@ img,svg{display:block}
   .tool-group{gap:6px}
   .chip{font-size:10px}
   .wide-grid,.prompt-grid{grid-template-columns:1fr}
+  .prompt-stage{padding:20px 14px 16px}
+  .audit .prompt-stage{padding:14px 14px 12px}
+  .audit .prompt-viewport{height:64px}
+  .audit .prompt-choice{grid-template-columns:18px minmax(0,1fr) 30px;min-height:64px}
+  .audit .prompt-source{display:none}
+  .audit .prompt-icon,.audit .prompt-text,.audit .prompt-action{grid-row:1}
+  .audit .prompt-text{grid-column:2}
+  .prompt-viewport{height:112px}
+  .prompt-choice{grid-template-columns:18px minmax(0,1fr) 36px;gap:7px 10px;min-height:94px;padding:12px}
+  .prompt-icon{grid-column:1;grid-row:1 / span 2}
+  .prompt-source{grid-column:2;grid-row:1;font-size:9px}
+  .prompt-text{grid-column:2;grid-row:2;font-size:12px}
+  .prompt-action{grid-column:3;grid-row:1 / span 2}
+  .prompt-pagination{gap:4px;margin-top:12px}
+  .prompt-page{font-size:10px}
+  .prompt-page span{display:none}
   .more-grid{grid-template-columns:1fr;gap:0}
   .closing-actions{width:100%}
   .closing-step{padding:14px 0}
@@ -839,6 +918,15 @@ img,svg{display:block}
 :root[data-theme="dark"] .plan--paid::before{background:radial-gradient(closest-side,rgba(157,206,184,.14),transparent 70%)}
 :root[data-theme="dark"] .install-card--buy{background:linear-gradient(160deg,rgba(111,191,164,.10),rgba(255,253,248,.03));border-color:rgba(111,191,164,.24)}
 :root[data-theme="dark"] .prompt-box,:root[data-theme="dark"] .cli-details pre{background:rgba(255,253,248,.035)}
+:root[data-theme="dark"] .prompt-stage{border-color:rgba(111,191,164,.18);background:radial-gradient(ellipse 70% 120% at 8% 0%,rgba(35,113,100,.25),transparent 66%),radial-gradient(ellipse 65% 120% at 96% 100%,rgba(70,126,102,.20),transparent 72%),linear-gradient(120deg,#152d28,#1d2b25)}
+:root[data-theme="dark"] .prompt-choice{border-color:rgba(157,206,184,.12);background:rgba(20,35,29,.68);box-shadow:0 8px 22px -16px rgba(0,0,0,.8)}
+:root[data-theme="dark"] .prompt-choice:hover,:root[data-theme="dark"] .prompt-choice.is-active{border-color:rgba(111,191,164,.36);background:rgba(33,55,46,.86)}
+:root[data-theme="dark"] .prompt-choice.is-copied{border-color:var(--green);background:rgba(35,76,61,.9)}
+:root[data-theme="dark"] .prompt-stage-head,:root[data-theme="dark"] .prompt-page,:root[data-theme="dark"] .prompt-stage-note{color:#8fcbb5}
+:root[data-theme="dark"] .prompt-page{border-top-color:rgba(157,206,184,.18)}
+:root[data-theme="dark"] .prompt-page:hover,:root[data-theme="dark"] .prompt-page.is-active{border-top-color:var(--green);color:var(--green)}
+:root[data-theme="dark"] .mini-diff-row{background:rgba(255,253,248,.035)}
+:root[data-theme="dark"] .mini-diff-row.after{background:var(--soft)}
 :root[data-theme="dark"] .faq-plus{background:rgba(255,253,248,.06)}
 :root[data-theme="dark"] .footer{background:linear-gradient(180deg,rgba(255,253,248,.025),rgba(17,21,19,0) 60%)}
 :root[data-theme="dark"] .section--sand{background:linear-gradient(180deg,rgba(255,253,248,.052),rgba(255,253,248,.022) 58%,rgba(17,21,19,0))}
@@ -932,12 +1020,63 @@ img,svg{display:block}
         </div>
 
         <div class="audit-wrap reveal" style="--d:.2s">
-          <div class="audit" id="audit" aria-label="文档体检演示">
+          <div class="audit" id="audit" aria-label="写作场景与结果演示">
             <div class="audit-bar">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="audit-title">综合检查 · 脱敏演示</span>
+              <span class="audit-title" id="audit-title">综合检查 · 脱敏演示</span>
               <span class="audit-state" id="audit-state">待扫描</span>
             </div>
+            <div class="prompt-stage" role="group" aria-label="四个使用场景">
+              <div class="prompt-stage-head"><span>输入提示词</span><span class="prompt-count">03 / 04</span></div>
+              <div class="prompt-viewport">
+                <div class="prompt-track" style="transform:translateY(-200%)">
+                  <div class="prompt-slide" aria-hidden="true">
+                    <button class="prompt-choice" type="button" data-copy="#hero-task-write" tabindex="-1">
+                      <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h4"/></svg>
+                      <span class="prompt-source">写作技能</span>
+                      <span class="prompt-text" aria-hidden="true"><span data-typing>根据这些素材写一份项目汇报。</span><span class="prompt-caret"></span></span>
+                      <span class="prompt-action" aria-hidden="true"><span class="prompt-arrow">→</span><span class="prompt-copy-label" data-copy-label>复制</span></span>
+                    </button>
+                    <span class="sr-only" id="hero-task-write">根据这些素材写一份项目汇报。</span>
+                  </div>
+                  <div class="prompt-slide" aria-hidden="true">
+                    <button class="prompt-choice" type="button" data-copy="#hero-task-revise" tabindex="-1">
+                      <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h4"/></svg>
+                      <span class="prompt-source">写作技能</span>
+                      <span class="prompt-text" aria-hidden="true"><span data-typing>修订这篇文章，保留数字、事实和我的原意，列出改动。</span><span class="prompt-caret"></span></span>
+                      <span class="prompt-action" aria-hidden="true"><span class="prompt-arrow">→</span><span class="prompt-copy-label" data-copy-label>复制</span></span>
+                    </button>
+                    <span class="sr-only" id="hero-task-revise">修订这篇文章，保留数字、事实和我的原意，列出改动。</span>
+                  </div>
+                  <div class="prompt-slide is-active">
+                    <button class="prompt-choice is-active" type="button" data-copy="#hero-task-check">
+                      <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h4"/></svg>
+                      <span class="prompt-source">写作技能</span>
+                      <span class="prompt-text" aria-hidden="true"><span data-typing>只检查，不要改写，也不要覆盖文件。</span><span class="prompt-caret"></span></span>
+                      <span class="prompt-action" aria-hidden="true"><span class="prompt-arrow">→</span><span class="prompt-copy-label" data-copy-label>复制</span></span>
+                    </button>
+                    <span class="sr-only" id="hero-task-check">只检查，不要改写，也不要覆盖文件。</span>
+                  </div>
+                  <div class="prompt-slide" aria-hidden="true">
+                    <button class="prompt-choice" type="button" data-copy="#hero-task-deai" tabindex="-1">
+                      <svg class="prompt-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h4"/></svg>
+                      <span class="prompt-source">写作技能</span>
+                      <span class="prompt-text" aria-hidden="true"><span data-typing>把这篇文章去 AI 味，保留信息密度。</span><span class="prompt-caret"></span></span>
+                      <span class="prompt-action" aria-hidden="true"><span class="prompt-arrow">→</span><span class="prompt-copy-label" data-copy-label>复制</span></span>
+                    </button>
+                    <span class="sr-only" id="hero-task-deai">把这篇文章去 AI 味，保留信息密度。</span>
+                  </div>
+                </div>
+              </div>
+              <div class="prompt-pagination" role="group" aria-label="选择使用场景">
+                <button class="prompt-page" type="button" data-slide="0" aria-pressed="false"><span>01</span>项目汇报</button>
+                <button class="prompt-page" type="button" data-slide="1" aria-pressed="false"><span>02</span>修订文章</button>
+                <button class="prompt-page is-active" type="button" data-slide="2" aria-pressed="true"><span>03</span>只检查</button>
+                <button class="prompt-page" type="button" data-slide="3" aria-pressed="false"><span>04</span>去 AI 味</button>
+              </div>
+            </div>
+            <div class="hero-results">
+            <section class="hero-result is-active" data-result="2" aria-label="只检查结果">
             <div class="audit-doc" id="audit-doc">
               <p>材料包括缴费记录、电话核实笔记和政策摘录。<mark class="m-long">参保人到法定领取年龄时缴费年限不足，后续保费不能提前缴，只能按经办口径逐年办理，待遇起始时间仍需结合缴费记录逐项核对，具体月份目前尚不能确定。</mark></p>
               <p><mark class="m-sawdust">值得注意的是</mark>，补差总额按 <mark class="m-num">39,750</mark> 元测算，<mark class="m-modal">约 661 元/月</mark>。</p>
@@ -955,6 +1094,45 @@ img,svg{display:block}
               <div><b id="audit-r1">0</b><span>文风告警</span></div>
               <div><b id="audit-r2">0</b><span>数字硬错误</span></div>
               <div><b class="ok" id="audit-r3">0</b><span>原文改动</span></div>
+            </div>
+            </section>
+            <section class="hero-result mini-result" data-result="0" aria-label="项目汇报提纲" hidden>
+              <div class="mini-result-head"><div><b>项目汇报提纲</b><span>结构示例 · 不补造项目事实</span></div><span class="tag green">文档写作</span></div>
+              <ol class="mini-outline">
+                <li><i>01</i><span><b>结论与本期进展</b><br>先写读者最关心的结果。</span></li>
+                <li><i>02</i><span><b>数字与里程碑</b><br>只采用素材中已有的数字和日期。</span></li>
+                <li><i>03</i><span><b>风险与待核实</b><br>没有证据的完成比例不补。</span></li>
+                <li><i>04</i><span><b>下一步与责任归属</b><br>责任人缺失就标待确认。</span></li>
+              </ol>
+              <p class="mini-note">输出是结构与写作决策；事实、数字和责任归属仍来自你的素材。</p>
+              <a class="mini-link" href="cases/write-sop.html">查看文档写作案例 →</a>
+            </section>
+            <section class="hero-result mini-result" data-result="1" aria-label="修订文章结果" hidden>
+              <div class="mini-result-head"><div><b>修订与改动清单</b><span>项目汇报流程示例 · 非真实项目</span></div><span class="tag green">保留原意</span></div>
+              <div class="mini-diff">
+                <div class="mini-diff-row"><span>改前</span><p>模块已基本完成，后续会尽快处理遗留问题。</p></div>
+                <div class="mini-diff-row after"><span>改后</span><p>模块已基本完成；具体完成范围与遗留问题仍待确认，处理时间也待确认。</p></div>
+              </div>
+              <ul class="mini-outline">
+                <li><i>保留</i><span>完成范围、遗留问题与处理时间均不写成已确认。</span></li>
+                <li><i>对账</i><span>交付位置、改前改后与修改原因，数字变化逐条说明。</span></li>
+              </ul>
+              <a class="mini-link" href="cases/revise-project-report.html">查看修订流程示例 →</a>
+            </section>
+            <section class="hero-result mini-result" data-result="3" aria-label="去 AI 味结果" hidden>
+              <div class="mini-result-head"><div><b>产品 README 去 AI 味</b><span>作者关联产品实测 · 方法摘录</span></div><span class="tag green">中档改写</span></div>
+              <div class="mini-diff">
+                <div class="mini-diff-row"><span>改前问题</span><p>开源与付费分档说明散落约 10 处，决策信息重复。</p></div>
+                <div class="mini-diff-row after"><span>改后处理</span><p>决策句只留开头一次，其余改为指针或删除重复。</p></div>
+              </div>
+              <div class="mini-metrics">
+                <div><b>15</b><span>事实账逐项保留</span></div>
+                <div><b>5</b><span>盲读发现已回写</span></div>
+                <div><b>约 57</b><span>当时对账差异</span></div>
+              </div>
+              <p class="mini-note">约 57 处为当次历史对账摘录；不声称能通过任何 AI 检测器。</p>
+              <a class="mini-link" href="cases/terminal-readme-deai-case.html">查看实测方法与边界 →</a>
+            </section>
             </div>
           </div>
         </div>
@@ -1609,10 +1787,7 @@ python3 &lt;skill&gt;/scripts/doc_lint.py 文档.md</code></pre>
     }
   };
   const auditEl=$('#audit');
-  if(auditEl&&!reduced&&!still){
-    setTimeout(()=>playScene(auditEl),700);
-  }
-  const scenes=$$('.audit, .law, .case');
+  const scenes=$$('.law, .case');
   if(reduced||still||!('IntersectionObserver' in window)){
     scenes.forEach(playScene);
   }else{
@@ -1620,6 +1795,113 @@ python3 &lt;skill&gt;/scripts/doc_lint.py 文档.md</code></pre>
       es.forEach(e=>{if(e.isIntersecting){playScene(e.target);sio.unobserve(e.target);}});
     },{threshold:.28});
     scenes.forEach(el=>sio.observe(el));
+  }
+
+  /* ---------- 首屏场景与结果演示 ---------- */
+  const promptStage=$('.prompt-stage');
+  if(promptStage&&auditEl){
+    const track=$('.prompt-track',promptStage);
+    const slides=$$('.prompt-slide',promptStage);
+    const pages=$$('.prompt-page',promptStage);
+    const typing=slides.map(slide=>$('[data-typing]',slide));
+    const prompts=slides.map(slide=>Array.from($('.sr-only',slide).textContent));
+    const count=$('.prompt-count',promptStage);
+    const heroResults=$('.hero-results',auditEl);
+    const results=$$('.hero-result',auditEl);
+    const auditTitle=$('#audit-title');
+    const auditState=$('#audit-state');
+    const titles=['项目汇报 · 结构示例','修订文章 · 流程示例','综合检查 · 脱敏演示','去 AI 味 · 作者关联实测'];
+    const sequence=[2,0,1,3];
+    let sequencePos=0;
+    let active=2;
+    let started=false;
+    let auto=true;
+    let phase='hold';
+    let elapsed=0;
+    const finishScene=()=>{
+      heroResults.classList.add('is-visible');
+      heroResults.setAttribute('aria-hidden','false');
+      if(active===2){
+        auditState.textContent=auditEl.classList.contains('play')?'完成':'待扫描';
+        playScene(auditEl);
+      }else{
+        auditState.textContent='已完成';
+      }
+      phase='hold';
+      elapsed=0;
+    };
+    const selectSlide=(index,showFull=false)=>{
+      active=index;
+      track.style.transform=`translateY(-${active*100}%)`;
+      count.textContent=`${String(active+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+      auditTitle.textContent=titles[active];
+      auditState.textContent=showFull?'已完成':'输入中';
+      slides.forEach((slide,i)=>{
+        const on=i===active;
+        const choice=$('.prompt-choice',slide);
+        slide.classList.toggle('is-active',on);
+        slide.setAttribute('aria-hidden',String(!on));
+        choice.classList.toggle('is-active',on);
+        choice.inert=!on;
+        choice.tabIndex=on?0:-1;
+        if(!on) typing[i].textContent=prompts[i].join('');
+      });
+      pages.forEach((page,i)=>{
+        page.classList.toggle('is-active',i===active);
+        page.setAttribute('aria-pressed',String(i===active));
+      });
+      results.forEach(result=>{
+        const on=Number(result.dataset.result)===active;
+        result.hidden=!on;
+        result.classList.toggle('is-active',on);
+      });
+      typing[active].textContent=showFull?prompts[active].join(''):'';
+      heroResults.classList.toggle('is-visible',showFull);
+      heroResults.setAttribute('aria-hidden',String(!showFull));
+      phase=showFull?'hold':'typing';
+      elapsed=0;
+    };
+    selectSlide(2,true);
+    pages.forEach((page,i)=>page.addEventListener('click',()=>{
+      started=true;
+      auto=false;
+      selectSlide(i,true);
+      finishScene();
+    }));
+    if(reduced||still||!('IntersectionObserver' in window)){
+      started=true;
+      auto=false;
+      selectSlide(2,true);
+      finishScene();
+    }else{
+      const pio=new IntersectionObserver((es)=>{
+        es.forEach(e=>{
+          promptStage.classList.toggle('in-view',e.isIntersecting);
+          if(e.isIntersecting&&!started){
+            started=true;
+            selectSlide(active);
+          }
+        });
+      },{threshold:.25});
+      pio.observe(promptStage);
+      setInterval(()=>{
+        const interacting=promptStage.matches(':hover')||promptStage.contains(document.activeElement);
+        if(!started||!promptStage.classList.contains('in-view')||document.hidden||interacting) return;
+        elapsed+=40;
+        if(phase==='typing'){
+          const length=Math.min(prompts[active].length,Math.floor(Math.max(0,elapsed-520)/45));
+          typing[active].textContent=prompts[active].slice(0,length).join('');
+          if(length===prompts[active].length) finishScene();
+        }else if(phase==='hold'&&elapsed>=2800){
+          if(!auto||sequencePos===sequence.length-1){
+            phase='done';
+          }else{
+            sequencePos+=1;
+            selectSlide(sequence[sequencePos]);
+          }
+        }
+      },40);
+    }
   }
 
   /* ---------- 指标条计数 ---------- */
@@ -1765,9 +2047,17 @@ python3 &lt;skill&gt;/scripts/doc_lint.py 文档.md</code></pre>
     }
     if(copyStatus) copyStatus.textContent=ok?'已复制到剪贴板':'复制失败，请手动选择文本';
     if(!btn) return;
-    const old=btn.textContent;
-    btn.textContent=ok?'已复制':'复制失败';
-    setTimeout(()=>{btn.textContent=old;},1600);
+    const label=$('[data-copy-label]',btn);
+    const old=label?label.textContent:btn.textContent;
+    if(label) label.textContent=ok?'已复制':'复制失败';
+    else btn.textContent=ok?'已复制':'复制失败';
+    btn.classList.toggle('is-copied',ok);
+    btn.classList.toggle('is-copy-failed',!ok);
+    setTimeout(()=>{
+      if(label) label.textContent=old;
+      else btn.textContent=old;
+      btn.classList.remove('is-copied','is-copy-failed');
+    },1600);
   };
   $$('[data-copy-text]').forEach(btn=>{
     if(!btn.getAttribute('aria-label')) btn.setAttribute('aria-label','复制文本');
